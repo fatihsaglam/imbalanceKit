@@ -1,7 +1,11 @@
 # Changelog
 
-## imbalanceKit (development version)
+## imbalanceKit 0.2.0
 
+- New vignette “Getting started with imbalanceKit” and the `banana` data
+  set.
+- The package has a website:
+  <https://fatihsaglam.github.io/imbalanceKit/>.
 - The `imbalanceDatRel` package (DatRel) is now part of `imbalanceKit`;
   it is not needed any more. The class cover algorithm of the `rcccd`
   package is included as compiled C++ code (needs `Rcpp`) that does not
@@ -25,6 +29,8 @@
   [`oversampleDatRel()`](https://fatihsaglam.github.io/imbalanceKit/reference/oversampleDatRel.md).
 
 ## imbalanceKit 0.1.0
+
+CRAN release: 2026-11-13
 
 First release. `imbalanceKit` collects the resampling methods of the
 former `SMOTEWB` package (version 1.2.5) and extends them.

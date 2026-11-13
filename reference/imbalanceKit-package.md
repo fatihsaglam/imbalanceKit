@@ -13,11 +13,15 @@ problems. Includes the oversampling methods SMOTE with boosting
 [doi:10.1016/j.eswa.2026.134648](https://doi.org/10.1016/j.eswa.2026.134648)
 , and the data relocation approach DatRel by F. Sağlam (2025)
 [doi:10.1007/s10994-025-06755-8](https://doi.org/10.1007/s10994-025-06755-8)
-, together with commonly used alternatives such as SMOTE, ADASYN,
-Borderline-SMOTE, Safe-Level-SMOTE, geometric SMOTE, random oversampling
-and undersampling. The methods share the same interface: they take a
-feature matrix and a factor class variable and return the resampled data
-together with the synthetic samples.
+, which can also be applied to synthetic samples from any other source,
+together with commonly used alternatives such as SMOTE, ADASYN,
+Borderline-SMOTE, Safe-Level-SMOTE, Radius-SMOTE, VS-SMOTE, geometric
+SMOTE, random oversampling and undersampling. The methods share the same
+interface: they take a feature matrix and a factor class variable and
+return the resampled data together with the synthetic samples. The
+package also provides performance metrics for imbalanced classification
+and data complexity measures of class imbalance, class overlap and
+noise.
 
 ## See also
 

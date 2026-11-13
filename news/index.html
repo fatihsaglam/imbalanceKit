@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">imbalanceKit</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.0.9000</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.2.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -33,13 +33,15 @@
     </div>
 
     <div class="section level2">
-<h2 class="pkg-version" data-toc-text="development version" id="imbalancekit-development-version">imbalanceKit (development version)<a class="anchor" aria-label="anchor" href="#imbalancekit-development-version"></a></h2>
-<ul><li>The <code>imbalanceDatRel</code> package (DatRel) is now part of <code>imbalanceKit</code>; it is not needed any more. The class cover algorithm of the <code>rcccd</code> package is included as compiled C++ code (needs <code>Rcpp</code>) that does not build the cover matrix, so <code><a href="../reference/DatRel.html">DatRel()</a></code> and <code><a href="../reference/oversampleDatRel.html">oversampleDatRel()</a></code> are much faster and need less memory than the former R implementation.</li>
+<h2 class="pkg-version" data-toc-text="0.2.0" id="imbalancekit-020">imbalanceKit 0.2.0<a class="anchor" aria-label="anchor" href="#imbalancekit-020"></a></h2>
+<ul><li>New vignette “Getting started with imbalanceKit” and the <code>banana</code> data set.</li>
+<li>The package has a website: <a href="https://fatihsaglam.github.io/imbalanceKit/" class="uri">https://fatihsaglam.github.io/imbalanceKit/</a>.</li>
+<li>The <code>imbalanceDatRel</code> package (DatRel) is now part of <code>imbalanceKit</code>; it is not needed any more. The class cover algorithm of the <code>rcccd</code> package is included as compiled C++ code (needs <code>Rcpp</code>) that does not build the cover matrix, so <code><a href="../reference/DatRel.html">DatRel()</a></code> and <code><a href="../reference/oversampleDatRel.html">oversampleDatRel()</a></code> are much faster and need less memory than the former R implementation.</li>
 <li>Complexity measures for imbalance, overlap and noise: <code>IR</code>, <code>C1</code>, <code>C2</code>, <code>ID</code>, <code>F1</code>, <code>F1v</code>, <code>F2</code>, <code>F3</code>, <code>F4</code>, <code>N1</code>-<code>N4</code>, <code>LSC</code>, <code>R</code>, <code>R_aug</code> and the types of minority examples (<code>SAFE</code>, <code>BORDERLINE</code>, <code>RARE</code>, <code>OUTLIER</code>), each as <code>complexity_&lt;NAME&gt;()</code>, and <code><a href="../reference/complexity.html">complexity()</a></code> for all or selected ones.</li>
 <li>New oversamplers <code><a href="../reference/RadiusSMOTE.html">RadiusSMOTE()</a></code> (Pradipta et al., 2021) and <code><a href="../reference/VSSMOTE.html">VSSMOTE()</a></code> (Qiu et al., 2025). Both work with more than two classes (one-versus-rest) and can be used as <code>method</code> in <code><a href="../reference/oversampleDatRel.html">oversampleDatRel()</a></code>.</li>
 </ul></div>
     <div class="section level2">
-<h2 class="pkg-version" data-toc-text="0.1.0" id="imbalancekit-010">imbalanceKit 0.1.0<a class="anchor" aria-label="anchor" href="#imbalancekit-010"></a></h2>
+<h2 class="pkg-version" data-toc-text="0.1.0" id="imbalancekit-010">imbalanceKit 0.1.0<a class="anchor" aria-label="anchor" href="#imbalancekit-010"></a></h2><p class="text-muted">CRAN release: 2026-11-13</p>
 <p>First release. <code>imbalanceKit</code> collects the resampling methods of the former <code>SMOTEWB</code> package (version 1.2.5) and extends them.</p>
 <div class="section level3">
 <h3 id="new-methods-0-1-0">New methods<a class="anchor" aria-label="anchor" href="#new-methods-0-1-0"></a></h3>

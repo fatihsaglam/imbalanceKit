@@ -8,13 +8,13 @@
 ## Citation
 
 Sağlam, F. (2026). imbalanceKit: Resampling Methods and Tools for
-Imbalanced Classification. R package version 0.1.0.9000.
+Imbalanced Classification. R package version 0.2.0.
 
     @Manual{,
       title = {imbalanceKit: Resampling Methods and Tools for Imbalanced Classification},
       author = {Fatih Sağlam},
       year = {2026},
-      note = {R package version 0.1.0.9000},
+      note = {R package version 0.2.0},
       url = {https://github.com/fatihsaglam/imbalanceKit},
     }
 

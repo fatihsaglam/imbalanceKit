@@ -28,10 +28,10 @@ library(imbalanceKit)
 
 ## The data
 
-`banana` is a two-dimensional data set with a minority (`positive`) class that
-overlaps with the majority class. It contains the usual difficulties of
-imbalanced data: a small minority class, class overlap, noise and small
-disjuncts.
+`banana` is a two-dimensional data set with an imbalance ratio of 1:9. The
+classes cannot be separated linearly, but they can be separated non-linearly,
+and both classes are multimodal. It also contains class overlap and noise, so
+many of the difficulties of imbalanced data can be seen in a single plot.
 
 ```{r data}
 x <- banana[, c("At1", "At2")]

@@ -10,21 +10,22 @@ Rcpp::Rostream<true>&  Rcpp::Rcout = Rcpp::Rcpp_cout_get();
 Rcpp::Rostream<false>& Rcpp::Rcerr = Rcpp::Rcpp_cerr_get();
 #endif
 
-// f_cover_pcccd
-List f_cover_pcccd(double thresh, IntegerMatrix M);
-RcppExport SEXP _imbalanceKit_f_cover_pcccd(SEXP threshSEXP, SEXP MSEXP) {
+// cover_pcccd_cpp
+List cover_pcccd_cpp(double thresh, NumericMatrix D, NumericVector radii);
+RcppExport SEXP _imbalanceKit_cover_pcccd_cpp(SEXP threshSEXP, SEXP DSEXP, SEXP radiiSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
     Rcpp::traits::input_parameter< double >::type thresh(threshSEXP);
-    Rcpp::traits::input_parameter< IntegerMatrix >::type M(MSEXP);
-    rcpp_result_gen = Rcpp::wrap(f_cover_pcccd(thresh, M));
+    Rcpp::traits::input_parameter< NumericMatrix >::type D(DSEXP);
+    Rcpp::traits::input_parameter< NumericVector >::type radii(radiiSEXP);
+    rcpp_result_gen = Rcpp::wrap(cover_pcccd_cpp(thresh, D, radii));
     return rcpp_result_gen;
 END_RCPP
 }
 
 static const R_CallMethodDef CallEntries[] = {
-    {"_imbalanceKit_f_cover_pcccd", (DL_FUNC) &_imbalanceKit_f_cover_pcccd, 2},
+    {"_imbalanceKit_cover_pcccd_cpp", (DL_FUNC) &_imbalanceKit_cover_pcccd_cpp, 3},
     {NULL, NULL, 0}
 };
 

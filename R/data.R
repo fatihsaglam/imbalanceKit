@@ -1,11 +1,11 @@
 #' Banana data
 #'
-#' A two-dimensional, two-class imbalanced data set. The positive (minority)
-#' class and the negative (majority) class both have a curved, banana-like
-#' shape and overlap with each other, so the data set contains the usual
-#' difficulties of imbalanced classification: a small minority class, class
-#' overlap, noise and small disjuncts. It is used in the examples and the
-#' vignette of the package.
+#' A two-dimensional, two-class imbalanced data set with an imbalance ratio of
+#' 1:9. The classes cannot be separated linearly but can be separated
+#' non-linearly, and both are multimodal. The data set contains class overlap
+#' and noise as well, so it shows many of the difficulties of imbalanced
+#' classification in a plot. It is used in the examples and the vignette of
+#' the package.
 #'
 #' @format A data frame with 2640 rows and 3 variables:
 #' \describe{

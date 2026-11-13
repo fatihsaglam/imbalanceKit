@@ -1,45 +1,50 @@
 // Greedy pure and proper class cover used by DatRel.
-// Taken from f_cover_pcccd() of the rcccd package (F. Saglam).
+// Based on f_cover_pcccd() of the rcccd package (F. Saglam), with the same
+// result (the number of points each ball covers is counted once, covered
+// points are excluded, the first maximum is selected at every step). The
+// cover matrix is not built: ball i covers point j when D(j, i) < radii[i]
+// (D is symmetric, so column i holds the distances of ball i, which is
+// contiguous in memory).
 #include <Rcpp.h>
+#include <vector>
 using namespace Rcpp;
 
 // [[Rcpp::export]]
-List f_cover_pcccd(double thresh, IntegerMatrix M) {
-  int n_main = M.nrow();
-  IntegerVector cover(n_main, 0);
-  IntegerVector i_dominant;
+List cover_pcccd_cpp(double thresh, NumericMatrix D, NumericVector radii) {
+  const int n = D.nrow();
+  std::vector<int> n_covers(n, 0);
+  std::vector<char> covered(n, 0);
+  std::vector<int> i_dominant;
+  int n_covered = 0;
 
-  IntegerVector n_covers(n_main);
-  for (int i = 0; i < n_main; i++) {
-    int sum_row = 0;
-    for (int j = 0; j < n_main; j++) {
-      sum_row += M(i, j);
-    }
-    n_covers[i] = sum_row;
+  for (int i = 0; i < n; i++) {
+    const double* col = &D(0, i);
+    const double r = radii[i];
+    int s = 0;
+    for (int j = 0; j < n; j++) s += (col[j] < r);
+    n_covers[i] = s;
   }
 
-  while (sum(cover) < thresh) {
-    // Zero out cover counts for already covered
-    for (int i = 0; i < n_main; i++) {
-      if (cover[i] == 1) n_covers[i] = -1;
+  while (n_covered < thresh && (int) i_dominant.size() < n) {
+    int i_selected = 0;                       // first maximum
+    for (int i = 1; i < n; i++) {
+      if (n_covers[i] > n_covers[i_selected]) i_selected = i;
     }
+    i_dominant.push_back(i_selected + 1);     // R is 1-based
 
-    int i_selected = which_max(n_covers);
-    i_dominant.push_back(i_selected + 1);  // R is 1-based
-
-    // Mark all it covers (and itself)
-    for (int j = 0; j < n_main; j++) {
-      if (M(i_selected, j) == 1) {
-        cover[j] = 1;
+    const double* col = &D(0, i_selected);
+    const double r = radii[i_selected];
+    for (int j = 0; j < n; j++) {
+      if ((col[j] < r || j == i_selected) && !covered[j]) {
+        covered[j] = 1;
+        n_covered++;
+        n_covers[j] = -1;                     // excluded from now on
       }
     }
-    cover[i_selected] = 1;
   }
 
-  double proportion = (double) sum(cover) / n_main;
-
   return List::create(
-    Named("i_dominant") = i_dominant,
-    Named("cover_proportion") = proportion
+    Named("i_dominant") = wrap(i_dominant),
+    Named("cover_proportion") = (double) n_covered / n
   );
 }

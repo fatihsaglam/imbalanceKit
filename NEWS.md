@@ -1,5 +1,7 @@
-# imbalanceKit (development version)
+# imbalanceKit 0.2.0
 
+* New vignette "Getting started with imbalanceKit" and the `banana` data set.
+* The package has a website: <https://fatihsaglam.github.io/imbalanceKit/>.
 * The `imbalanceDatRel` package (DatRel) is now part of `imbalanceKit`; it is
   not needed any more. The class cover algorithm of
   the `rcccd` package is included as compiled C++ code (needs `Rcpp`) that does

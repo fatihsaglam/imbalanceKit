@@ -1,14 +1,13 @@
 # Pure and proper class cover (PCCCD) used by DatRel. The greedy cover is the
-# C++ function f_cover_pcccd() of the rcccd package (Saglam): the number of
-# points each ball covers is computed once from M, covered points are excluded
-# by setting their count to -1, and the first maximum is selected at every step.
+# C++ algorithm of the rcccd package (Saglam): the number of points each ball
+# covers is computed once, covered points are excluded, and the first maximum
+# is selected at every step.
 #
-# M: 0-1 matrix, M[i, j] = 1 if the ball of point i covers point j.
-# thresh: number of points that has to be covered.
+# D: symmetric distance matrix of the class, radii: ball radii (ball i covers
+# point j if D[j, i] < radii[i]), thresh: number of points to be covered.
 #' @noRd
-cover_pcccd <- function(M, thresh) {
-  storage.mode(M) <- "integer"
-  f_cover_pcccd(thresh, M)
+cover_pcccd <- function(D, radii, thresh) {
+  cover_pcccd_cpp(thresh, D, as.numeric(radii))
 }
 
 # Euclidean distances between the rows of a and the rows of b
@@ -31,8 +30,7 @@ dominant_balls <- function(x_pos, x_neg, proportion, p_of) {
     return(list(i_dominant = 1L, radii = radii, cover_proportion = 1))
   }
   d_pos <- Rfast::Dist(x = x_pos)
-  M <- matrix(as.numeric(d_pos < radii), n_pos)
-  cover <- cover_pcccd(M, thresh = n_pos * proportion)
+  cover <- cover_pcccd(d_pos, radii, thresh = n_pos * proportion)
   list(i_dominant = cover$i_dominant, radii = radii,
        cover_proportion = cover$cover_proportion)
 }

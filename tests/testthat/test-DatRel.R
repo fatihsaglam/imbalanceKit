@@ -1,3 +1,19 @@
+# reference: the greedy rule of rcccd written in R, from a 0-1 cover matrix M
+cover_ref <- function(M, thresh) {
+  n <- nrow(M); M <- M == 1
+  covered <- rep(FALSE, n); n_covers <- as.numeric(rowSums(M)); dom <- integer(0)
+  while (sum(covered) < thresh) {
+    n_covers[covered] <- -1
+    i <- which.max(n_covers); dom <- c(dom, i)
+    covered <- covered | M[i, ]; covered[i] <- TRUE
+  }
+  list(i_dominant = dom, cover_proportion = sum(covered) / n)
+}
+# cover matrix M -> (D, radii) such that D[j, i] < radii[i] iff M[i, j] == 1
+cover_run <- function(M, thresh) {
+  imbalanceKit:::cover_pcccd(t(ifelse(M == 1, 0, 1)), rep(0.5, nrow(M)), thresh)
+}
+
 test_that("cover_pcccd follows the greedy rule of rcccd", {
   # ball 1 covers {1,2,3}, ball 4 covers {4,5}, ball 2 covers {1,2}
   M <- rbind(c(1, 1, 1, 0, 0),
@@ -5,16 +21,33 @@ test_that("cover_pcccd follows the greedy rule of rcccd", {
              c(0, 0, 1, 0, 0),
              c(0, 0, 0, 1, 1),
              c(0, 0, 0, 0, 1))
-  r <- imbalanceKit:::cover_pcccd(M, thresh = 5)
+  r <- cover_run(M, thresh = 5)
   expect_equal(r$i_dominant, c(1, 4))
   expect_equal(r$cover_proportion, 1)
   # covers are counted once: ties go to the first maximum
-  r2 <- imbalanceKit:::cover_pcccd(diag(3), thresh = 3)
+  r2 <- cover_run(diag(3), thresh = 3)
   expect_equal(r2$i_dominant, 1:3)
   # partial cover
-  r3 <- imbalanceKit:::cover_pcccd(M, thresh = 3)
+  r3 <- cover_run(M, thresh = 3)
   expect_equal(r3$i_dominant, 1)
   expect_equal(r3$cover_proportion, 3 / 5)
+})
+
+test_that("C++ cover equals the R reference on random data", {
+  for (s in 1:5) {
+    set.seed(s)
+    x_pos <- matrix(rnorm(120 * 3), ncol = 3)
+    x_neg <- matrix(rnorm(300 * 3, 0.7), ncol = 3)
+    radii <- c(FNN::get.knnx(x_neg, x_pos, k = 1)$nn.dist) * (1 + 0.1 * (s - 1))
+    D <- as.matrix(stats::dist(x_pos))
+    M <- matrix(as.numeric(D < radii), nrow(D))
+    for (prop in c(1, 0.8)) {
+      a <- imbalanceKit:::cover_pcccd(D, radii, thresh = nrow(D) * prop)
+      b <- cover_ref(M, nrow(D) * prop)
+      expect_equal(a$i_dominant, b$i_dominant)
+      expect_equal(a$cover_proportion, b$cover_proportion)
+    }
+  }
 })
 
 test_that("DatRel keeps synthetic samples inside the dominating balls", {

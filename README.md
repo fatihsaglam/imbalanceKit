@@ -1,3 +1,7 @@
+[![CRAN status](https://www.r-pkg.org/badges/version/imbalanceKit)](https://CRAN.R-project.org/package=imbalanceKit)
+[![CRAN Total Downloads](https://cranlogs.r-pkg.org/badges/grand-total/imbalanceKit)](https://cran.r-project.org/package=imbalanceKit)
+[![CRAN Monthly Downloads](https://cranlogs.r-pkg.org/badges/imbalanceKit)](https://cran.r-project.org/package=imbalanceKit)
+
 # imbalanceKit
 
 Resampling methods and tools for imbalanced classification in R.

@@ -2,6 +2,8 @@
 
 ## imbalanceKit 0.2.0
 
+CRAN release: 2026-11-14
+
 - New vignette “Getting started with imbalanceKit” and the `banana` data
   set.
 - The package has a website:

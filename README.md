@@ -34,6 +34,7 @@ Every method name below is followed by the **year** of its publication.
 | Year | Function | Method | Reference |
 |---|---|---|---|
 | 2002 | `SMOTE()` | Synthetic minority oversampling technique | Chawla et al. (2002), *JAIR* |
+| 2004 | `SMOTETomek()`, `SMOTEENN()` | SMOTE followed by cleaning with Tomek links or edited nearest neighbours | Batista et al. (2004), *SIGKDD Explorations* |
 | 2005 | `BLSMOTE()` | Borderline-SMOTE | Han et al. (2005), *ICIC* |
 | 2008 | `ADASYN()` | Adaptive synthetic sampling | He et al. (2008), *IJCNN* |
 | 2009 | `SLSMOTE()` | Safe-level SMOTE | Bunkhumpornpat et al. (2009), *PAKDD* |
@@ -57,11 +58,12 @@ Every method name below is followed by the **year** of its publication.
 
 ### Methods built on top of other resamplers
 
-These two are not resamplers by themselves: they *use* a base oversampling
+These are not resamplers by themselves: they *use* a base oversampling
 method.
 
 | Year | Function | Method | What it needs |
 |---|---|---|---|
+| 2015 | `NEATER()` | Game theoretic filter, a post-processing step: removes synthetic samples that more likely belong to another class (Almogahed & Kakadiaris, 2015, *Soft Computing*) | `x`, `y` and any synthetic samples `x_syn`, `y_syn` (`oversampleNEATER()` runs a base oversampler first) |
 | 2025 | `DatRel()` | Data relocation, a post-processing step: moves synthetic samples that fall outside the class region back into it (Sağlam, 2025, *Machine Learning*) | `x`, `y` and any synthetic samples `x_syn`, `y_syn` (`oversampleDatRel()` runs a base oversampler first) |
 | 2026 | `UGO()` | Uncertainty guided oversampling (Sağlam & Cengiz, 2026, *Knowledge-Based Systems*) | a base `type` and a `classifier` |
 

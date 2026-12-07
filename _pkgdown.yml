@@ -35,11 +35,14 @@ reference:
   - title: Procedures built on a base method
     desc: >
       DatRel moves synthetic samples back into their class region and can be
-      applied to samples from any source. UGO uses a base oversampler together
+      applied to samples from any source. NEATER removes unsafe synthetic
+      samples instead of moving them. UGO uses a base oversampler together
       with a classifier.
   - contents:
       - DatRel
       - oversampleDatRel
+      - NEATER
+      - oversampleNEATER
       - UGO
 
   - title: Other oversampling methods
@@ -47,6 +50,8 @@ reference:
   - contents:
       - ROS
       - SMOTE
+      - SMOTETomek
+      - SMOTEENN
       - BLSMOTE
       - ADASYN
       - SLSMOTE

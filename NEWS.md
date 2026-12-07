@@ -9,6 +9,10 @@
 * New oversampler `DeepSMOTE()` (Dablain et al., 2023), the version for tabular
   data with fully connected layers.
 * New oversampler `MIMOTE()` (MI-MOTE, Shin et al., 2021). It accepts `NA` in `x`.
+* New methods `SMOTETomek()` and `SMOTEENN()` (Batista et al., 2004), which remove
+  samples after SMOTE.
+* New post-processing method `NEATER()` (Almogahed & Kakadiaris, 2015), which
+  filters synthetic samples from any source, and `oversampleNEATER()`.
 
 # imbalanceKit 0.2.0
 

@@ -193,3 +193,30 @@ bibentry(
   doi = "10.1016/j.ins.2021.06.043",
   textVersion = paste("Shin, K., Han, J., & Kang, S. (2021). MI-MOTE: Multiple imputation-based minority oversampling technique for imbalanced and incomplete data classification. Information Sciences, 575, 80-89.")
 )
+
+bibentry(
+  bibtype = "Article",
+  header = "To cite the SMOTETomek and SMOTEENN methods in publications use:",
+  title = "A study of the behavior of several methods for balancing machine learning training data",
+  author = c(person("G. E.", "Batista"), person("R. C.", "Prati"), person("M. C.", "Monard")),
+  journal = "ACM SIGKDD Explorations Newsletter",
+  year = "2004",
+  volume = "6",
+  number = "1",
+  pages = "20--29",
+  textVersion = paste("Batista, G. E., Prati, R. C., & Monard, M. C. (2004). A study of the behavior of several methods for balancing machine learning training data. ACM SIGKDD Explorations Newsletter, 6(1), 20-29.")
+)
+
+bibentry(
+  bibtype = "Article",
+  header = "To cite the NEATER method in publications use:",
+  title = "NEATER: filtering of over-sampled data using non-cooperative game theory",
+  author = c(person("B. A.", "Almogahed"), person("I. A.", "Kakadiaris")),
+  journal = "Soft Computing",
+  year = "2015",
+  volume = "19",
+  number = "11",
+  pages = "3301--3322",
+  doi = "10.1007/s00500-014-1484-5",
+  textVersion = paste("Almogahed, B. A., & Kakadiaris, I. A. (2015). NEATER: filtering of over-sampled data using non-cooperative game theory. Soft Computing, 19(11), 3301-3322. https://doi.org/10.1007/s00500-014-1484-5")
+)

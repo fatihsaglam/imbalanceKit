@@ -131,6 +131,12 @@ resample_regression <- function(s, generator, perc_ov_lower, perc_ov_upper,
     c(nrow(data_un), nrow(syn$lowerRare), nrow(syn$upperRare),
       n_group[["lowerRare"]], n_group[["upperRare"]])))
 
+  regression_result(s, data_new, data_syn, groups_new)
+}
+
+# list returned by all resamplers for regression
+regression_result <- function(s, data_new, data_syn, groups_new) {
+  p <- ncol(s$x)
   features <- function(data) {
     matrix(data[, seq_len(p)], ncol = p, dimnames = list(NULL, colnames(s$x)))
   }

@@ -1,5 +1,6 @@
 methods_reg <- list(SMOTER = SMOTER, SMOGN = SMOGN, GNOR = GNOR, GSMOTER = GSMOTER,
-                    ROUS = ROUS, WERCS = WERCS, RAHyRL = RAHyRL)
+                    ROUS = ROUS, RAHyRL = RAHyRL,
+                    WERCS = function(x, y, thresh_rel = 0.5, ...) WERCS(x, y, thresh_rel, ...))
 
 make_reg <- function(n) {
   set.seed(1)
@@ -15,9 +16,8 @@ test_that("results are the same as in ImbRegSamp 0.2.0", {
     GNOR = c(2579.405104615, 657.554450745, -3344.950113813, 3711.062567948),
     GSMOTER = c(3422.244578698, 654.816629392, -8410.859323971, 3612.345767723),
     ROUS = c(2936.93108818, 662.46391755, -7552.51063441, 3753.30800197),
-    WERCS = c(2334.201179316, 638.210464823, -11047.598253076, 3833.490758063),
     RAHyRL = c(1836.891333855, 718.698182322, -4245.372506157, 4057.624297168))
-  for (nm in names(methods_reg)) {
+  for (nm in names(ref)) {
     v <- sapply(c(150, 500), function(n) {
       d <- make_reg(n)
       set.seed(2)
@@ -208,4 +208,53 @@ test_that("analyzeImbalance counts the groups", {
   expect_equal(c(m$imbRate, m$imbRate_upper, m$min_y_upperRare), c(99, 99, 11))
   expect_true(is.na(m$imbRate_lower))
   expect_output(analyzeImbalance(1:100, y, verbose = TRUE), "n_upperRare: 1")
+})
+
+test_that("WERCS samples with relevance weights in the whole data", {
+  n <- 20000
+  phi <- rep(c(0, 0.2, 0.6, 1), n / 4)
+  y <- seq_len(n) # identifies the sample
+  set.seed(1)
+  m <- WERCS(y, y, phi = phi, O = 0.5, U = 0.5)
+  expect_length(m$y_syn, n / 2)
+  share <- as.vector(table(factor(phi[m$y_syn], c(0, 0.2, 0.6, 1)))) / (n / 2)
+  expect_equal(share, c(0, 0.2, 0.6, 1) / 1.8, tolerance = 0.03)
+
+  kept <- m$y_new[seq_len(length(m$y_new) - n / 2)]
+  expect_false(anyDuplicated(kept) > 0)
+  # P(never drawn) = exp(-U n w_i / sum(w))
+  p_kept <- as.vector(table(factor(phi[kept], c(0, 0.2, 0.6, 1)))) / (n / 4)
+  w <- 1 - c(0, 0.2, 0.6, 1)
+  expect_equal(p_kept, exp(-0.5 * 4 * w / sum(w)), tolerance = 0.03)
+
+  expect_equal(m$x_new[, 1], m$y_new)
+  expect_setequal(levels(m$groups_new),
+                  c("lowerRare", "lowerSyn", "notRare_undersampled", "notRareSyn",
+                    "upperRare", "upperSyn"))
+  g <- as.character(m$groups_new)
+  expect_true(all(phi[m$y_new[grepl("notRare", g)]] <= 0.5))
+})
+
+test_that("WERCS limits", {
+  d <- make_reg(100)
+  expect_warning(m <- WERCS(d$x, d$y, phi = rep(0, 100)), "not changed")
+  expect_equal(sort(m$y_new), sort(d$y))
+  expect_equal(dim(m$x_syn), c(0, 2))
+  expect_length(WERCS(d$x, d$y, phi = rep(1, 100))$y_new, 150)
+  expect_error(WERCS(d$x, d$y, phi = rep(2, 100)), "between 0 and 1")
+  expect_error(WERCS(d$x, d$y, O = -1), "non-negative")
+})
+
+test_that("SERA is the area under the squared error-relevance curve", {
+  set.seed(1)
+  y <- rnorm(50)
+  pred <- y + rnorm(50)
+  phi <- runif(50)
+  t <- (seq_len(1e5) - 0.5) / 1e5
+  err <- (y - pred)^2
+  area <- mean(vapply(t, function(v) sum(err[phi >= v]), 0))
+  expect_equal(SERA(y, pred, phi), area, tolerance = 1e-4)
+  expect_equal(SERA(y, pred, rep(1, 50)), sum(err))
+  expect_equal(WSSE(y, pred, phi), SERA(y, pred, phi) / mean(phi))
+  expect_error(SERA(y, pred, phi * 2), "between 0 and 1")
 })

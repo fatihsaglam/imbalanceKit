@@ -8,13 +8,10 @@ generate_ROUS <- function(data_rare, n_syn, ...) {
   data_rare[rep(seq_len(nrow(data_rare)), C), , drop = FALSE]
 }
 
-# as generate_ROUS, the remainder goes to samples with high relevance
+# replicates rare samples with the relevance values as sampling weights
 generate_WERCS <- function(data_rare, n_syn, phi_rare, ...) {
-  n_rare <- nrow(data_rare)
-  C <- rep(n_syn %/% n_rare, n_rare)
-  ii <- sample.int(n_rare, n_syn %% n_rare, prob = pmax(phi_rare, 1e-6))
-  C[ii] <- C[ii] + 1
-  data_rare[rep(seq_len(n_rare), C), , drop = FALSE]
+  ii <- sample.int(nrow(data_rare), n_syn, replace = TRUE, prob = pmax(phi_rare, 1e-6))
+  data_rare[ii, , drop = FALSE]
 }
 
 # Interpolation of features and target. The target of Torgo et al. (2013), the

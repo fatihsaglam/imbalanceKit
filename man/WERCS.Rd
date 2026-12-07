@@ -7,8 +7,10 @@
 WERCS(
   x,
   y,
-  thresh_rel = 0.5,
+  thresh_rel = NULL,
   phi = NULL,
+  O = 0.5,
+  U = 0.5,
   perc_ov_lower = NULL,
   perc_ov_upper = NULL,
   perc_un = NULL,
@@ -23,21 +25,20 @@ used as a single feature.}
 
 \item{y}{numeric target variable.}
 
-\item{thresh_rel}{relevance threshold. Samples with a higher relevance are
-rare. Default is 0.5.}
+\item{thresh_rel}{relevance threshold. Default is NULL, which means that no
+threshold is used, as in the paper. See details.}
 
 \item{phi}{relevance values of the samples. Default is NULL, which means that
 they are calculated with \code{rel_method}.}
 
-\item{perc_ov_lower}{size of the lower rare group after oversampling, relative
-to its original size. Values below 1 are used as 1. If NULL, it is
-determined so that the nonempty groups have equal sizes.}
+\item{O}{number of replicated samples, as a proportion of the sample size.
+Default is 0.5. Not used if \code{thresh_rel} is given.}
 
-\item{perc_ov_upper}{as \code{perc_ov_lower}, for the upper rare group.}
+\item{U}{number of draws for removing samples, as a proportion of the sample
+size. Default is 0.5. Not used if \code{thresh_rel} is given.}
 
-\item{perc_un}{proportion of the not rare samples that are kept. Values above
-1 are used as 1. If NULL, it is determined so that the nonempty groups have
-equal sizes.}
+\item{perc_ov_lower, perc_ov_upper, perc_un}{amount of resampling in the groups,
+see \code{\link{SMOTER}}. Only used if \code{thresh_rel} is given.}
 
 \item{rel_method}{relevance function: \code{"PCHIP"} (default),
 \code{"density"} or \code{"sigmoid"}. See \code{\link{relevance_PCHIP}},
@@ -69,11 +70,19 @@ Relevance weighted random resampling for imbalanced regression.
 \details{
 \strong{Year: 2019.}
 
-Random over- and undersampling where the relevance values are used as sampling
-weights, based on Branco et al. (2019). Not rare samples with a high relevance
-are more likely to be kept. All samples of a rare group are replicated equally
-often, and the remaining replications go to samples selected by relevance. See
-\code{\link{SMOTER}} for the groups.
+WERCS (Branco et al., 2019) does not divide the data into rare and not rare
+samples. All samples can be replicated or removed. Replicated samples are
+drawn with weights \eqn{\phi} and removed samples with weights
+\eqn{1 - \phi}. Both are drawn with replacement, as in the \code{UBL} package of
+the authors, so the number of removed samples is lower than
+\eqn{U \times n}. The groups in the output are only labels. They are based on a
+threshold of 0.5, and replicated not rare samples are called
+\code{"notRareSyn"}.
+
+If \code{thresh_rel} is given, the groups of \code{\link{SMOTER}} are used:
+rare samples are replicated with weights \eqn{\phi}, and not rare samples to
+keep are selected with weights \eqn{\phi}. With this option the group sizes are
+the same as in the other methods.
 }
 \examples{
 set.seed(1)

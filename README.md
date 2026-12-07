@@ -76,7 +76,7 @@ method.
 
 These methods are for a numeric target with rare values. A relevance function
 decides which values are rare; rare samples are oversampled and the others are
-undersampled.
+undersampled. `WERCS()` uses the relevance values directly, without a threshold.
 
 | Year | Function | Method | Reference |
 |---|---|---|---|
@@ -89,7 +89,7 @@ undersampled.
 
 Relevance functions are `relevance_PCHIP()` (default), `relevance_density()` and
 `relevance_sigmoid()`; `analyzeImbalance()` shows the resulting groups. Metrics are
-`WSSE()`, `WMSE()`, `WMAD()`, `WMAPE()`, `MU()`, `NMU()`, `precisionReg()`,
+`SERA()`, `WSSE()`, `WMSE()`, `WMAD()`, `WMAPE()`, `MU()`, `NMU()`, `precisionReg()`,
 `recallReg()` and `Fbeta()`.
 
 ```r

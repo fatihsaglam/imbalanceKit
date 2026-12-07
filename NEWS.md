@@ -24,14 +24,18 @@ The `ImbRegSamp` package is now part of `imbalanceKit`.
   `SMOTER()`, `SMOGN()`, `GSMOTER()`, `GNOR()`, `WERCS()` and `ROUS()`.
 * Relevance functions `relevance_PCHIP()`, `relevance_density()` and
   `relevance_sigmoid()`, and `analyzeImbalance()`.
-* Metrics `WSSE()`, `WMSE()`, `WMAD()`, `WMAPE()`, `MU()`, `NMU()`, `precisionReg()`,
+* Metrics `SERA()`, `WSSE()`, `WMSE()`, `WMAD()`, `WMAPE()`, `MU()`, `NMU()`, `precisionReg()`,
   `recallReg()` and `Fbeta()`.
 
 Differences from `ImbRegSamp` 0.2.0:
 
-* The resamplers give the same samples for the same seed, except with
-  `rel_method = "density"`: densities are now calculated exactly instead of on a
+* The resamplers other than `WERCS()` give the same samples for the same seed,
+  except with `rel_method = "density"`: densities are now calculated exactly instead of on a
   grid, and the `ks` package is not needed.
+* `WERCS()` follows the algorithm of the paper: samples are replicated and removed
+  with their relevance as weights, without a threshold. With `thresh_rel` it
+  works on the groups of the other methods, and replications are fully weighted.
+* `SERA()` is new.
 * Metrics take `y_true` and `y_pred` instead of `truth` and `pred`.
 * Features are always returned as a matrix, and `x_original` is ordered as lower
   rare, not rare, upper rare by all functions. `phi` of `RAHyRL()` is in the order

@@ -6,7 +6,8 @@
 #' @param y_true true values.
 #' @param y_pred predictions.
 #' @param phi relevance values of \code{y_true}, used as weights. Default is NULL,
-#' which means equal weights.
+#' which means equal weights. Required by \code{SERA}, where they must be between 0
+#' and 1.
 #' @param y_train target variable of the training data. The relevance function
 #' (\code{\link{relevance_PCHIP}}) is determined from it.
 #' @param thresh relevance threshold of rare values. Default is 0.5.
@@ -17,8 +18,12 @@
 #' @details
 #' Errors weighted by relevance:
 #' \itemize{
+#'   \item \code{SERA}: squared error-relevance area (Ribeiro & Moniz, 2020). It is
+#'   the integral, over the relevance thresholds \eqn{t} from 0 to 1, of the sum of
+#'   squared errors of the samples with \eqn{\phi \ge t}. This integral is equal to
+#'   \eqn{\sum_i \phi_i (y_i - \hat{y}_i)^2}, which is what is calculated.
 #'   \item \code{WSSE}: weighted sum of squared errors. The weights are scaled so
-#'   that their mean is 1.
+#'   that their mean is 1, so it is \code{SERA} divided by the mean relevance.
 #'   \item \code{WMSE}: weighted mean squared error.
 #'   \item \code{WMAD}: weighted mean absolute deviation.
 #'   \item \code{WMAPE}: weighted mean absolute percentage error, as a proportion.
@@ -44,6 +49,9 @@
 #' Torgo, L., & Ribeiro, R. (2009). Precision and recall for regression. In
 #' Discovery Science: DS 2009 (pp. 332-346). Springer.
 #'
+#' Ribeiro, R. P., & Moniz, N. (2020). Imbalanced regression and extreme value
+#' prediction. Machine Learning, 109, 1803-1835.
+#'
 #' @examples
 #' set.seed(1)
 #' x <- rnorm(300)
@@ -56,6 +64,7 @@
 #' pred <- predict(fit, data.frame(x = x[-train]))
 #'
 #' phi <- relevance_PCHIP(y = y[train], y_new = y[-train])$rel
+#' SERA(y[-train], pred, phi = phi)
 #' WMSE(y[-train], pred, phi = phi)
 #' Fbeta(y[-train], pred, y_train = y[train])
 #'
@@ -82,6 +91,17 @@ check_regression_pred <- function(y_true, y_pred) {
     stop("y_true and y_pred must have the same length")
   }
   invisible(TRUE)
+}
+
+#' @rdname metrics_regression
+#' @export
+SERA <- function(y_true, y_pred, phi) {
+  check_regression_pred(y_true, y_pred)
+  if (!is.numeric(phi) || length(phi) != length(y_true) || anyNA(phi) ||
+      any(phi < -1e-8 | phi > 1 + 1e-8)) {
+    stop("phi must have one value between 0 and 1 per observation")
+  }
+  sum(phi * (y_true - y_pred)^2)
 }
 
 #' @rdname metrics_regression

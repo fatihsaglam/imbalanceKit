@@ -2,6 +2,7 @@
 % Please edit documentation in R/metrics_regression.R
 \name{metrics_regression}
 \alias{metrics_regression}
+\alias{SERA}
 \alias{WSSE}
 \alias{WMSE}
 \alias{WMAD}
@@ -13,6 +14,8 @@
 \alias{Fbeta}
 \title{Performance Metrics for Imbalanced Regression}
 \usage{
+SERA(y_true, y_pred, phi)
+
 WSSE(y_true, y_pred, phi = NULL)
 
 WMSE(y_true, y_pred, phi = NULL)
@@ -37,7 +40,8 @@ Fbeta(y_true, y_pred, y_train, thresh = 0.5, p = 0.5, beta = 1)
 \item{y_pred}{predictions.}
 
 \item{phi}{relevance values of \code{y_true}, used as weights. Default is NULL,
-which means equal weights.}
+which means equal weights. Required by \code{SERA}, where they must be between 0
+and 1.}
 
 \item{y_train}{target variable of the training data. The relevance function
 (\code{\link{relevance_PCHIP}}) is determined from it.}
@@ -59,8 +63,12 @@ target.
 \details{
 Errors weighted by relevance:
 \itemize{
+  \item \code{SERA}: squared error-relevance area (Ribeiro & Moniz, 2020). It is
+  the integral, over the relevance thresholds \eqn{t} from 0 to 1, of the sum of
+  squared errors of the samples with \eqn{\phi \ge t}. This integral is equal to
+  \eqn{\sum_i \phi_i (y_i - \hat{y}_i)^2}, which is what is calculated.
   \item \code{WSSE}: weighted sum of squared errors. The weights are scaled so
-  that their mean is 1.
+  that their mean is 1, so it is \code{SERA} divided by the mean relevance.
   \item \code{WMSE}: weighted mean squared error.
   \item \code{WMAD}: weighted mean absolute deviation.
   \item \code{WMAPE}: weighted mean absolute percentage error, as a proportion.
@@ -87,6 +95,7 @@ fit <- lm(y ~ poly(x, 2), data = data.frame(x = m$x_new[, 1], y = m$y_new))
 pred <- predict(fit, data.frame(x = x[-train]))
 
 phi <- relevance_PCHIP(y = y[train], y_new = y[-train])$rel
+SERA(y[-train], pred, phi = phi)
 WMSE(y[-train], pred, phi = phi)
 Fbeta(y[-train], pred, y_train = y[train])
 
@@ -97,6 +106,9 @@ Discovery in Databases: PKDD 2007 (pp. 597-604). Springer.
 
 Torgo, L., & Ribeiro, R. (2009). Precision and recall for regression. In
 Discovery Science: DS 2009 (pp. 332-346). Springer.
+
+Ribeiro, R. P., & Moniz, N. (2020). Imbalanced regression and extreme value
+prediction. Machine Learning, 109, 1803-1835.
 }
 \author{
 Fatih Saglam, saglamf89@gmail.com

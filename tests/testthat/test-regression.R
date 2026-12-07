@@ -28,16 +28,34 @@ test_that("results are the same as in ImbRegSamp 0.2.0", {
   }
 })
 
-test_that("SMOTEWB results are the same as in 0.2.0 and control is used", {
+test_that("SMOTEWB uses the same weights as 0.2.0 by default, and control", {
+  # boosting of version 0.2.0. Fixed reference values cannot be used, rounding
+  # differences between platforms can change the trees.
+  weights_020 <- function(x, y, n_iter) {
+    n <- nrow(x)
+    w <- rep(1/n, n)
+    k_class <- length(levels(y))
+    for (i in 1:n_iter) {
+      dat <- data.frame(x, y = y)
+      model <- rpart::rpart(
+        y~., data = dat, weights = w,
+        control = rpart::rpart.control(minsplit = 3, cp = 0.01, maxdepth = 30))
+      preds <- predict(model, data = x, type = "class")
+      w_error <- sum(w[preds != y])
+      alpha <- (k_class - 1)/(k_class) * log((1 - w_error) / w_error) + log(k_class - 1)
+      w[preds != y] <- w[preds != y] * exp(alpha)
+      w <- w / sum(w)
+    }
+    w
+  }
   set.seed(1)
   x <- rbind(matrix(rnorm(200), 100), matrix(rnorm(40, 1.5), 20))
   y <- factor(rep(c("a", "b"), c(100, 20)))
-  set.seed(2)
   m <- SMOTEWB(x, y)
-  if (!identical(Sys.getenv("NOT_CRAN"), "")) {
-    expect_equal(c(sum(m$x_syn[, 1] * 1:80), sum(m$x_syn[, 2]^2)),
-                 c(5238.517569027, 180.245557194), tolerance = 1e-8)
-  }
+  # the generator has the minority class first
+  i <- c(101:120, 1:100)
+  expect_equal(m$w$b, weights_020(x[i, ], factor(y[i], levels = c("b", "a")), 100))
+
   m2 <- SMOTEWB(x, y, control = rpart::rpart.control(minsplit = 20, cp = 0.1))
   expect_false(isTRUE(all.equal(m$w, m2$w)))
 })

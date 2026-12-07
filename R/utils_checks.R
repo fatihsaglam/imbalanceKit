@@ -4,6 +4,10 @@ check_xy <- function(x, y, allow_na = FALSE) {
   if (!is.data.frame(x) && !is.matrix(x)) {
     stop("x must be a matrix or dataframe")
   }
+  if (is.numeric(y)) {
+    stop("y must be a factor. For a numeric target use the resamplers for ",
+         "regression, for example SMOTER()")
+  }
   if (!is.factor(y)) {
     stop("y must be a factor")
   }

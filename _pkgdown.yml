@@ -15,7 +15,7 @@ navbar:
     right: [search, github]
 
 home:
-  title: Resampling Methods and Tools for Imbalanced Classification
+  title: Resampling for Imbalanced Classification and Regression
   links:
     - text: Report a bug
       href: https://github.com/fatihsaglam/imbalanceKit/issues
@@ -71,6 +71,28 @@ reference:
   - title: Undersampling
   - contents:
       - RUS
+
+  - title: Resampling for regression
+    desc: >
+      For a numeric target with rare values. Rare samples are oversampled and
+      the others are undersampled. RAHyRL is developed by the package author.
+  - contents:
+      - RAHyRL
+      - SMOTER
+      - SMOGN
+      - GNOR
+      - WERCS
+      - GSMOTER
+      - ROUS
+
+  - title: Relevance and metrics for regression
+    desc: Functions that determine rare target values, and metrics that use them.
+  - contents:
+      - analyzeImbalance
+      - relevance_PCHIP
+      - relevance_density
+      - relevance_sigmoid
+      - metrics_regression
 
   - title: Performance evaluation
     desc: Metrics for imbalanced classification and a function that calculates several of them.

@@ -1,6 +1,6 @@
 Package: imbalanceKit
 Type: Package
-Title: Resampling Methods and Tools for Imbalanced Classification
+Title: Resampling for Imbalanced Classification and Regression
 Version: 0.2.0.9000
 Authors@R: 
     c(person("Fatih", "Saglam", email = "saglamf89@gmail.com", 
@@ -23,11 +23,15 @@ Description: A collection of resampling methods for class imbalance in
     samples from any other source, together with commonly used alternatives
     such as SMOTE, ADASYN, Borderline-SMOTE, Safe-Level-SMOTE, Radius-SMOTE,
     VS-SMOTE, geometric SMOTE, random oversampling and undersampling.
-    The methods share the same interface: they take a feature matrix and a
+    The methods for classification share the same interface: they take a feature matrix and a
     factor class variable and return the resampled data together with the
     synthetic samples. The package also provides performance metrics for
     imbalanced classification and data complexity measures of class
-    imbalance, class overlap and noise.
+    imbalance, class overlap and noise. For regression problems with rare
+    target values it includes the robust hybrid resampling method RA-HyRL by
+    F. Sağlam and F. Ulubayova (2026) <doi:10.1007/s10115-026-02846-7>,
+    SMOTER, SMOGN, geometric SMOTE for regression, Gaussian noise and random
+    resampling, relevance functions and performance metrics.
 Depends: R (>= 4.0.0)
 Imports: 
     stats,

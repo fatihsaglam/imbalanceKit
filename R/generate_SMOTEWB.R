@@ -1,7 +1,8 @@
 # SMOTE with boosting: boosting weights separate noisy samples; the number of
 # nearest neighbours used for a sample stops at the first other class sample.
 generate_SMOTEWB <- function(x_pos, x_neg, n_syn, k_max = NULL,
-                             n_weak_classifier = 100, class_weights = NULL) {
+                             n_weak_classifier = 100, class_weights = NULL,
+                             control = eval(formals(SMOTEWB)$control)) {
   n_pos <- nrow(x_pos)
   n_neg <- nrow(x_neg)
   n <- n_pos + n_neg
@@ -9,7 +10,8 @@ generate_SMOTEWB <- function(x_pos, x_neg, n_syn, k_max = NULL,
   y <- factor(c(rep("pos", n_pos), rep("neg", n_neg)), levels = c("pos", "neg"))
   imb_ratio <- n_neg / n_pos
 
-  w <- boosted_weights(x = x, y = y, n_iter = n_weak_classifier)
+  w <- boosted_weights(x = x, y = y, n_iter = n_weak_classifier,
+                       control = control)
   w_pos <- w[y == "pos"]
   w_neg <- w[y == "neg"]
 

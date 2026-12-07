@@ -13,6 +13,32 @@
   samples after SMOTE.
 * New post-processing method `NEATER()` (Almogahed & Kakadiaris, 2015), which
   filters synthetic samples from any source, and `oversampleNEATER()`.
+* `SMOTEWB()` has a `control` argument for the settings of the weak classifiers.
+  The default gives the same results as before.
+
+## Imbalanced regression
+
+The `ImbRegSamp` package is now part of `imbalanceKit`.
+
+* Resamplers for a numeric target: `RAHyRL()` (Sağlam & Ulubayova, 2026),
+  `SMOTER()`, `SMOGN()`, `GSMOTER()`, `GNOR()`, `WERCS()` and `ROUS()`.
+* Relevance functions `relevance_PCHIP()`, `relevance_density()` and
+  `relevance_sigmoid()`, and `analyzeImbalance()`.
+* Metrics `WSSE()`, `WMSE()`, `WMAD()`, `WMAPE()`, `MU()`, `NMU()`, `precisionReg()`,
+  `recallReg()` and `Fbeta()`.
+
+Differences from `ImbRegSamp` 0.2.0:
+
+* The resamplers give the same samples for the same seed, except with
+  `rel_method = "density"`: densities are now calculated exactly instead of on a
+  grid, and the `ks` package is not needed.
+* Metrics take `y_true` and `y_pred` instead of `truth` and `pred`.
+* Features are always returned as a matrix, and `x_original` is ordered as lower
+  rare, not rare, upper rare by all functions. `phi` of `RAHyRL()` is in the order
+  of `y`, as in the other methods.
+* `RAHyRL()` has a `control` argument for the settings of the trees.
+* Missing values, non-numeric features and a target whose interquartile range is
+  zero give an informative error.
 
 # imbalanceKit 0.2.0
 

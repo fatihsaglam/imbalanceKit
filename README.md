@@ -1,13 +1,14 @@
 # imbalanceKit
 
-Resampling methods and tools for imbalanced classification in R.
+Resampling methods and tools for imbalanced classification and regression in R.
 
 `imbalanceKit` brings the resampling methods of the author together in one
 package. It continues the
 [SMOTEWB](https://CRAN.R-project.org/package=SMOTEWB) package and also
 includes the data relocation approach of the `imbalanceDatRel` package, so
-that package is not needed any more. It adds newer methods. All resamplers take a feature matrix `x` and a factor class variable
-`y`, and return a list with the resampled data (`x_new`, `y_new`) and the
+that package is not needed any more. The methods for imbalanced regression come
+from the `ImbRegSamp` package. All resamplers for classification take a feature
+matrix `x` and a factor class variable `y`, and return a list with the resampled data (`x_new`, `y_new`) and the
 generated synthetic samples (`x_syn`, `y_syn`).
 
 ## Installation
@@ -70,6 +71,36 @@ method.
 `UGO()` has seven built-in classifiers (`"CART"`, `"RF"`, `"LogReg"`, `"KNN"`,
 `"NaiveBayes"`, `"LDA"`, `"NNET"`) and accepts any function
 `function(x_train, y_train, x_test, ...)` that returns class probabilities.
+
+## Imbalanced regression
+
+These methods are for a numeric target with rare values. A relevance function
+decides which values are rare; rare samples are oversampled and the others are
+undersampled.
+
+| Year | Function | Method | Reference |
+|---|---|---|---|
+| 2013 | `SMOTER()` | SMOTE for regression | Torgo et al. (2013), *EPIA* |
+| 2017 | `SMOGN()` | SMOTER combined with Gaussian noise | Branco et al. (2017), *PMLR* |
+| 2019 | `GNOR()`, `WERCS()` | Gaussian noise; relevance weighted random resampling | Branco et al. (2019), *Neurocomputing* |
+| 2022 | `GSMOTER()` | Geometric SMOTE for regression | Camacho et al. (2022), *Expert Systems with Applications* |
+| 2026 | `RAHyRL()` | Robust hybrid resampling with instance labeling | Sağlam & Ulubayova (2026), *Knowledge and Information Systems* |
+| – | `ROUS()` | Random over- and undersampling | classical |
+
+Relevance functions are `relevance_PCHIP()` (default), `relevance_density()` and
+`relevance_sigmoid()`; `analyzeImbalance()` shows the resulting groups. Metrics are
+`WSSE()`, `WMSE()`, `WMAD()`, `WMAPE()`, `MU()`, `NMU()`, `precisionReg()`,
+`recallReg()` and `Fbeta()`.
+
+```r
+set.seed(1)
+x <- rnorm(200)
+y <- 2 + x^2 + rnorm(200)
+
+analyzeImbalance(x, y, verbose = TRUE)
+m <- RAHyRL(x, y)
+table(m$groups_new)
+```
 
 ## Metrics
 

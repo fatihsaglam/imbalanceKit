@@ -11,6 +11,9 @@
 #' positive and \eqn{2\times n_{pos}/n} for negative class.
 #' @param k_max to increase maximum number of neighbors. Default is
 #' \code{ceiling(n_neg/n_pos)}.
+#' @param control settings of the weak classifiers (classification trees), see
+#' \code{\link[rpart]{rpart.control}}. They affect which samples are considered
+#' as noise.
 #' @param ovRate Oversampling rate. Class \eqn{j} receives
 #' \code{round(ovRate * (n_max - n_j))} synthetic samples, where \code{n_max} is
 #' the size of the largest class (halves are rounded up). Default is 1 meaning
@@ -73,10 +76,13 @@ SMOTEWB <- function(x,
                     class_weights = NULL,
                     k_max = NULL,
                     ovRate = 1,
+                    control = rpart::rpart.control(minsplit = 3, cp = 0.01,
+                                                   maxdepth = 30),
                     ...) {
   run_oversampler(x, y, generate_SMOTEWB, ovRate,
                   args = list(k_max = k_max,
                               n_weak_classifier = n_weak_classifier,
-                              class_weights = class_weights),
+                              class_weights = class_weights,
+                              control = control),
                   extras = c("w", "k", "C", "fl"))
 }

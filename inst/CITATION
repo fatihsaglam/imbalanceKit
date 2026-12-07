@@ -1,15 +1,15 @@
 bibentry(
   bibtype = "Manual",
   header = "To cite the imbalanceKit package in publications use:",
-  title = "imbalanceKit: Resampling Methods and Tools for Imbalanced Classification",
+  title = "imbalanceKit: Resampling for Imbalanced Classification and Regression",
   author = person("Fatih", "Sağlam", email = "saglamf89@gmail.com",
                   comment = c(ORCID = "0000-0002-2084-2008")),
   year = format(Sys.Date(), "%Y"),
   note = paste("R package version", meta$Version),
   url = "https://github.com/fatihsaglam/imbalanceKit",
   textVersion = paste0("Sağlam, F. (", format(Sys.Date(), "%Y"),
-                       "). imbalanceKit: Resampling Methods and Tools for Imbalanced ",
-                       "Classification. R package version ", meta$Version, ".")
+                       "). imbalanceKit: Resampling for Imbalanced Classification ",
+                       "and Regression. R package version ", meta$Version, ".")
 )
 
 bibentry(
@@ -86,6 +86,20 @@ bibentry(
   year = "2025",
   doi = "10.1007/s10994-025-06755-8",
   textVersion = paste("Sağlam, F. (2025). DatRel: a noise-tolerant data relocation approach for effective synthetic data generation in imbalanced classifiers. Machine Learning. https://doi.org/10.1007/s10994-025-06755-8")
+)
+
+bibentry(
+  bibtype = "Article",
+  header = "To cite the RAHyRL method in publications use:",
+  title = "RA-HyRL: a robust hybrid resampling method for imbalanced regression with instance labeling",
+  author = c(person("Fatih", "Sağlam"), person("Fatima", "Ulubayova")),
+  journal = "Knowledge and Information Systems",
+  year = "2026",
+  volume = "68",
+  number = "1",
+  pages = "237",
+  doi = "10.1007/s10115-026-02846-7",
+  textVersion = paste("Sağlam, F., & Ulubayova, F. (2026). RA-HyRL: a robust hybrid resampling method for imbalanced regression with instance labeling. Knowledge and Information Systems, 68(1), 237. https://doi.org/10.1007/s10115-026-02846-7")
 )
 
 bibentry(

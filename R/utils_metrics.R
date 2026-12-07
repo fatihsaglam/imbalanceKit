@@ -145,6 +145,56 @@ auc_pr <- function(is_pos, score) {
   sum(diff(c(0, recall)) * precision)
 }
 
+# H-measure with the cost distribution Beta(1 + pi1, 1 + pi0)
+h_measure <- function(is_pos, score) {
+  n1 <- sum(is_pos)
+  n0 <- length(is_pos) - n1
+  if (n1 == 0 || n0 == 0) {
+    return(NA_real_)
+  }
+  pi1 <- n1 / (n1 + n0)
+  pi0 <- 1 - pi1
+  a <- 1 + pi1
+  b <- 1 + pi0
+
+  # expected minimum loss c * pi0 * FPR + (1 - c) * pi1 * (1 - TPR) over the
+  # vertices of a concave ROC curve that goes from (0, 0) to (1, 1)
+  expected_loss <- function(fpr, tpr) {
+    # cost at which two neighbouring vertices have the same loss, decreasing
+    d1 <- pi1 * diff(tpr)
+    d0 <- pi0 * diff(fpr)
+    cost <- c(1, d1 / (d1 + d0), 0)
+    upper <- cost[-length(cost)]
+    lower <- cost[-1]
+    # integrals of c * w(c) and (1 - c) * w(c) between the costs
+    w0 <- a / (a + b) * (stats::pbeta(upper, a + 1, b) - stats::pbeta(lower, a + 1, b))
+    w1 <- b / (a + b) * (stats::pbeta(upper, a, b + 1) - stats::pbeta(lower, a, b + 1))
+    sum(pi0 * fpr * w0 + pi1 * (1 - tpr) * w1)
+  }
+
+  # ROC curve, one point for each group of tied scores
+  o <- order(score, decreasing = TRUE)
+  s <- score[o]
+  last <- c(s[-length(s)] != s[-1], TRUE)
+  tp <- c(0, cumsum(is_pos[o])[last])
+  fp <- c(0, cumsum(!is_pos[o])[last])
+  # upper convex hull, counts keep the comparisons exact
+  hull <- integer(length(tp))
+  m <- 0
+  for (i in seq_along(tp)) {
+    while (m >= 2) {
+      p <- hull[m - 1]
+      q <- hull[m]
+      if ((tp[q] - tp[p]) * (fp[i] - fp[q]) > (tp[i] - tp[q]) * (fp[q] - fp[p])) break
+      m <- m - 1
+    }
+    m <- m + 1
+    hull[m] <- i
+  }
+  hull <- hull[seq_len(m)]
+  1 - expected_loss(fp[hull] / n0, tp[hull] / n1) / expected_loss(c(0, 1), c(0, 1))
+}
+
 # class-wise (macro, weighted), pooled (micro) or positive class score of a
 # ranking metric computed with one-versus-rest
 ranking_metric <- function(y_true, y_prob, auc_fun, average, positive) {

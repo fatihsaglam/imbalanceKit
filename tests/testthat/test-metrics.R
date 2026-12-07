@@ -46,12 +46,14 @@ test_that("multi-class averaging", {
 
 test_that("perfect and worst predictions", {
   yt <- factor(rep(c("a", "b", "c"), c(5, 3, 2)))
-  for (f in list(ACC, BACC, GMEAN, MCC, KAPPA, IAM, F1, P4)) {
+  for (f in list(ACC, BACC, GMEAN, MCC, KAPPA, IAM, F1, P4, ACSCORE, HMNC, IBA)) {
     expect_equal(f(yt, yt), 1)
   }
   yw <- factor(c(rep("b", 5), rep("c", 3), rep("a", 2)), levels = levels(yt))
   expect_equal(ACC(yt, yw), 0)
   expect_equal(GMEAN(yt, yw), 0)
+  expect_equal(ACSCORE(yt, yw), 0)
+  expect_equal(HMNC(yt, yw), 0)
   expect_equal(F1(yt, yw), 0)
   expect_lt(MCC(yt, yw), 0)
 })
@@ -132,7 +134,8 @@ test_that("evaluate returns all metrics by default and the selected ones", {
   e <- evaluate(yt, y_prob = p, positive = "p")
   expect_named(e, c("ACC", "BACC", "F1", "GMEAN", "MCC", "ROCAUC", "PRAUC",
                     "Brier", "PBrier", "BBrier", "ECE", "BECE", "P4", "IAM",
-                    "PRECISION", "RECALL", "SPECIFICITY", "KAPPA", "LOGLOSS"))
+                    "PRECISION", "RECALL", "SPECIFICITY", "KAPPA", "LOGLOSS",
+                    "ACSCORE", "HMNC", "IBA", "HMEASURE"))
   expect_true(all(is.finite(e)))
   s <- evaluate(yt, y_prob = p, positive = "p", metrics = c("MCC", "BECE"))
   expect_named(s, c("MCC", "BECE"))
@@ -140,7 +143,7 @@ test_that("evaluate returns all metrics by default and the selected ones", {
   # only predicted classes: probability metrics are skipped
   expect_named(evaluate(yt, y_pred = ifelse(p > 0.5, "p", "n")),
                c("ACC", "BACC", "F1", "GMEAN", "MCC", "P4", "IAM", "PRECISION",
-                 "RECALL", "SPECIFICITY", "KAPPA"))
+                 "RECALL", "SPECIFICITY", "KAPPA", "ACSCORE", "HMNC", "IBA"))
   expect_error(evaluate(yt, y_pred = ifelse(p > 0.5, "p", "n"), metrics = "ROCAUC"), "y_prob")
   expect_error(evaluate(yt, y_prob = p, metrics = "foo"), "unknown")
 })
@@ -156,6 +159,48 @@ test_that("evaluate works for multi-class with average options", {
   }
   expect_equal(evaluate(yt, y_prob = prob, average = "micro")[["F1"]],
                evaluate(yt, y_prob = prob)[["ACC"]])
+})
+
+test_that("ACSCORE, HMNC and IBA match their formulas", {
+  tpr <- 0.5; tnr <- 4 / 6
+  expect_equal(ACSCORE(y_true, y_pred), 2 * tpr * tnr / (tpr + tnr))
+  # TP * TN * M / ((TP + TN) * P * N)
+  expect_equal(HMNC(y_true, y_pred), 2 * 4 * 10 / ((2 + 4) * 4 * 6))
+  expect_equal(IBA(y_true, y_pred), (1 + 0.05 * (tpr - tnr)) * sqrt(tpr * tnr))
+  expect_equal(IBA(y_true, y_pred, positive = "n"), (1 + 0.05 * (tnr - tpr)) * sqrt(tpr * tnr))
+  expect_equal(IBA(y_true, y_pred, alpha = 0), GMEAN(y_true, y_pred))
+  expect_equal(evaluate(y_true, y_pred, metrics = "IBA", alpha = 0.5)[["IBA"]],
+               IBA(y_true, y_pred, alpha = 0.5))
+  expect_error(IBA(y_true, y_pred, alpha = 2), "alpha")
+  # more than two classes
+  yt <- factor(rep(c("a", "b", "c"), c(5, 4, 2)), levels = c("a", "b", "c", "empty"))
+  yp <- c("a", "a", "a", "a", "b", "b", "b", "c", "c", "c", "a")
+  r <- c(4 / 5, 2 / 4, 1 / 2); n <- c(5, 4, 2)
+  expect_equal(ACSCORE(yt, yp), 3 / sum(1 / r))
+  expect_equal(HMNC(yt, yp), sum(1 / n) / sum(1 / (n * r)))
+})
+
+test_that("H-measure agrees with numerical integration", {
+  set.seed(6)
+  yt <- factor(rep(c("n", "p"), c(90, 15)))
+  for (s in list(round(plogis(rnorm(105, 1.5 * (yt == "p"))), 1), runif(105))) {
+    cuts <- c(Inf, sort(unique(s), decreasing = TRUE))
+    fpr <- sapply(cuts, function(u) mean(s[yt == "n"] >= u))
+    tpr <- sapply(cuts, function(u) mean(s[yt == "p"] >= u))
+    pi1 <- 15 / 105
+    cost <- (seq_len(20000) - 0.5) / 20000
+    w <- dbeta(cost, 1 + pi1, 2 - pi1)
+    loss <- sapply(cost, function(k) min(k * (1 - pi1) * fpr + (1 - k) * pi1 * (1 - tpr)))
+    ref <- pmin(cost * (1 - pi1), (1 - cost) * pi1)
+    expect_equal(HMEASURE(yt, s, positive = "p"), 1 - sum(w * loss) / sum(w * ref),
+                 tolerance = 1e-5)
+  }
+  expect_equal(HMEASURE(yt, as.numeric(yt == "p"), positive = "p"), 1)
+  expect_equal(HMEASURE(yt, as.numeric(yt == "n"), positive = "p"), 0)
+  expect_equal(HMEASURE(yt, rep(0.3, 105), positive = "p"), 0)
+  # only the ranking matters, and the two classes can be exchanged
+  expect_equal(HMEASURE(yt, s^3, positive = "p"), HMEASURE(yt, s, positive = "p"))
+  expect_equal(HMEASURE(yt, 1 - s, positive = "n"), HMEASURE(yt, s, positive = "p"))
 })
 
 test_that("metrics validate their input", {

@@ -11,7 +11,8 @@ evaluate(
   metrics = NULL,
   average = "auto",
   positive = NULL,
-  n_bins = 10
+  n_bins = 10,
+  alpha = 0.05
 )
 }
 \arguments{
@@ -28,7 +29,7 @@ Needed for the probability based metrics.}
 \code{NULL} calculates all metrics that the inputs allow: without
 \code{y_prob} only the metrics based on predicted classes.}
 
-\item{average, positive, n_bins}{see \code{\link{metrics}}.}
+\item{average, positive, n_bins, alpha}{see \code{\link{metrics}}.}
 }
 \value{
 a named numeric vector.
@@ -41,10 +42,11 @@ Calculates the performance metrics of
 The available metrics are \code{ACC}, \code{BACC}, \code{F1}, \code{GMEAN},
 \code{MCC}, \code{ROCAUC}, \code{PRAUC}, \code{Brier}, \code{PBrier},
 \code{BBrier}, \code{ECE}, \code{BECE}, \code{P4}, \code{IAM},
-\code{PRECISION}, \code{RECALL}, \code{SPECIFICITY}, \code{KAPPA} and
-\code{LOGLOSS}. \code{average} is used by \code{F1}, \code{P4},
-\code{PRECISION}, \code{RECALL}, \code{SPECIFICITY}, \code{ROCAUC} and
-\code{PRAUC}; the other metrics are defined for any number of classes.
+\code{PRECISION}, \code{RECALL}, \code{SPECIFICITY}, \code{KAPPA},
+\code{LOGLOSS}, \code{ACSCORE}, \code{HMNC}, \code{IBA} and
+\code{HMEASURE}. \code{average} is used by \code{F1}, \code{P4},
+\code{PRECISION}, \code{RECALL}, \code{SPECIFICITY}, \code{IBA},
+\code{ROCAUC}, \code{PRAUC} and \code{HMEASURE}; the other metrics are defined for any number of classes.
 }
 \examples{
 set.seed(1)

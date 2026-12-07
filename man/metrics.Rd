@@ -21,6 +21,10 @@
 \alias{ECE}
 \alias{BECE}
 \alias{LOGLOSS}
+\alias{ACSCORE}
+\alias{HMNC}
+\alias{IBA}
+\alias{HMEASURE}
 \title{Performance Metrics for Imbalanced Classification}
 \usage{
 ACC(y_true, y_pred)
@@ -28,6 +32,10 @@ ACC(y_true, y_pred)
 BACC(y_true, y_pred)
 
 GMEAN(y_true, y_pred)
+
+ACSCORE(y_true, y_pred)
+
+HMNC(y_true, y_pred)
 
 MCC(y_true, y_pred)
 
@@ -45,9 +53,13 @@ SPECIFICITY(y_true, y_pred, average = "auto", positive = NULL)
 
 P4(y_true, y_pred, average = "auto", positive = NULL)
 
+IBA(y_true, y_pred, alpha = 0.05, average = "auto", positive = NULL)
+
 ROCAUC(y_true, y_prob, average = "auto", positive = NULL)
 
 PRAUC(y_true, y_prob, average = "auto", positive = NULL)
+
+HMEASURE(y_true, y_prob, average = "auto", positive = NULL)
 
 Brier(y_true, y_prob, positive = NULL)
 
@@ -77,6 +89,10 @@ The default \code{"auto"} is \code{"binary"} for two classes and
 \item{positive}{the positive class of the binary versions. Default is the
 smallest class of \code{y_true}.}
 
+\item{alpha}{weight of the dominance in \code{IBA}, between 0 and 1. With 0,
+\code{IBA} is the geometric mean of sensitivity and specificity. Default is
+0.05.}
+
 \item{y_prob}{predicted class probabilities: a matrix with one column per
 class (named after the levels of \code{y_true}, or in level order), or, for
 two classes, a vector with the probability of \code{positive}.}
@@ -101,6 +117,15 @@ Metrics based on predicted classes:
   \item \code{BACC}: balanced accuracy, the mean recall over the classes.
   \item \code{GMEAN}: geometric mean of the class recalls (for two classes
   \eqn{\sqrt{sensitivity \cdot specificity}}).
+  \item \code{ACSCORE}: AC-score (Wu and Cannistraci, 2025), the harmonic
+  mean of sensitivity and specificity. For more than two classes it is
+  calculated here as the harmonic mean of the class recalls.
+  \item \code{HMNC}: harmonic mean of recall and selectivity normalized in
+  class labels (Burduk, 2020). It is a weighted harmonic mean of the class
+  recalls \eqn{r_k} with weights that are inversely proportional to the class
+  sizes \eqn{n_k}, \eqn{\sum_k (1/n_k) / \sum_k (1/(n_k r_k))}, so the recall
+  of the smallest class has the largest weight. The paper defines it for
+  two classes; the same formula is used here for more.
   \item \code{MCC}: Matthews correlation coefficient, in the multi-class form
   of Gorodkin (2004).
   \item \code{KAPPA}: Cohen's kappa.
@@ -113,6 +138,10 @@ Metrics based on predicted classes:
   classes that do not occur in \code{y_true} are ignored by \code{"macro"}
   and \code{"weighted"}. Micro averaged \code{F1}, \code{PRECISION} and
   \code{RECALL} equal \code{ACC}.
+  \item \code{IBA}: index of balanced accuracy of the geometric mean
+  (Garcia et al., 2010), \eqn{(1 + \alpha (TPR - TNR)) \sqrt{TPR \cdot TNR}}.
+  It prefers the classifier with the higher sensitivity among those with the
+  same geometric mean. Combined with \code{average}.
 }
 Metrics based on probabilities:
 \itemize{
@@ -121,6 +150,14 @@ Metrics based on probabilities:
   \item \code{PRAUC}: area under the precision-recall curve, calculated as
   average precision. Multi-class values are one-versus-rest and combined with
   \code{average}.
+  \item \code{HMEASURE}: H-measure (Hand, 2009), an alternative to the area
+  under the ROC curve that uses the same distribution of misclassification
+  costs for all classifiers. The distribution is
+  \eqn{Beta(1 + \pi_1, 1 + \pi_0)} (Hand and Anagnostopoulos, 2014), where
+  \eqn{\pi_1} is the proportion of the positive class. It is 1 for a perfect
+  ranking and 0 for a ranking that is not better than assigning all
+  observations to one class. Multi-class values are one-versus-rest and
+  combined with \code{average}.
   \item \code{Brier}: the Brier score, the mean over observations of the sum
   over classes of the squared differences between the probabilities and the
   one-hot true class. Lies in \eqn{[0, 2]}; for two classes it is twice
@@ -169,4 +206,23 @@ arXiv:2210.11997.
 Ahmadian, S. et al. (2024). Superior scoring rules for probabilistic
 evaluation of single-label multi-class classification tasks.
 arXiv:2407.17697.
+
+Wu, Y. and Cannistraci, C. V. (2025). Accuracy score for evaluation of
+classification on imbalanced data. Preprints, 202501.2178.
+
+Burduk, R. (2020). Classification performance metric for imbalance data based
+on recall and selectivity normalized in class labels. arXiv:2006.13319.
+Published in 2023 as: Recall and selectivity normalized in class labels as a
+classification performance metric. IEEE International Conference on Data
+Mining Workshops, 894-902.
+
+Garcia, V., Mollineda, R. A. and Sanchez, J. S. (2010). Theoretical analysis
+of a performance measure for imbalanced data. 20th International Conference
+on Pattern Recognition, 617-620.
+
+Hand, D. J. (2009). Measuring classifier performance: a coherent alternative
+to the area under the ROC curve. Machine Learning, 77, 103-123.
+
+Hand, D. J. and Anagnostopoulos, C. (2014). A better Beta for the H measure
+of classification performance. Pattern Recognition Letters, 40, 41-46.
 }

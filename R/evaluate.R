@@ -12,16 +12,17 @@
 #' @param metrics character vector with the names of the metrics. The default
 #' \code{NULL} calculates all metrics that the inputs allow: without
 #' \code{y_prob} only the metrics based on predicted classes.
-#' @param average,positive,n_bins see \code{\link{metrics}}.
+#' @param average,positive,n_bins,alpha see \code{\link{metrics}}.
 #'
 #' @details
 #' The available metrics are \code{ACC}, \code{BACC}, \code{F1}, \code{GMEAN},
 #' \code{MCC}, \code{ROCAUC}, \code{PRAUC}, \code{Brier}, \code{PBrier},
 #' \code{BBrier}, \code{ECE}, \code{BECE}, \code{P4}, \code{IAM},
-#' \code{PRECISION}, \code{RECALL}, \code{SPECIFICITY}, \code{KAPPA} and
-#' \code{LOGLOSS}. \code{average} is used by \code{F1}, \code{P4},
-#' \code{PRECISION}, \code{RECALL}, \code{SPECIFICITY}, \code{ROCAUC} and
-#' \code{PRAUC}; the other metrics are defined for any number of classes.
+#' \code{PRECISION}, \code{RECALL}, \code{SPECIFICITY}, \code{KAPPA},
+#' \code{LOGLOSS}, \code{ACSCORE}, \code{HMNC}, \code{IBA} and
+#' \code{HMEASURE}. \code{average} is used by \code{F1}, \code{P4},
+#' \code{PRECISION}, \code{RECALL}, \code{SPECIFICITY}, \code{IBA},
+#' \code{ROCAUC}, \code{PRAUC} and \code{HMEASURE}; the other metrics are defined for any number of classes.
 #'
 #' @return a named numeric vector.
 #'
@@ -34,17 +35,19 @@
 #'
 #' @export
 evaluate <- function(y_true, y_pred = NULL, y_prob = NULL, metrics = NULL,
-                     average = "auto", positive = NULL, n_bins = 10) {
+                     average = "auto", positive = NULL, n_bins = 10, alpha = 0.05) {
   if (!is.factor(y_true)) {
     y_true <- factor(y_true)
   }
   label_metrics <- c("ACC", "BACC", "F1", "GMEAN", "MCC", "P4", "IAM",
-                     "PRECISION", "RECALL", "SPECIFICITY", "KAPPA")
+                     "PRECISION", "RECALL", "SPECIFICITY", "KAPPA", "ACSCORE",
+                     "HMNC", "IBA")
   prob_metrics <- c("ROCAUC", "PRAUC", "Brier", "PBrier", "BBrier", "ECE",
-                    "BECE", "LOGLOSS")
+                    "BECE", "LOGLOSS", "HMEASURE")
   all_metrics <- c("ACC", "BACC", "F1", "GMEAN", "MCC", "ROCAUC", "PRAUC",
                    "Brier", "PBrier", "BBrier", "ECE", "BECE", "P4", "IAM",
-                   "PRECISION", "RECALL", "SPECIFICITY", "KAPPA", "LOGLOSS")
+                   "PRECISION", "RECALL", "SPECIFICITY", "KAPPA", "LOGLOSS",
+                   "ACSCORE", "HMNC", "IBA", "HMEASURE")
 
   if (!is.null(y_prob)) {
     y_prob <- prepare_probs(y_true, y_prob, positive)
@@ -93,7 +96,11 @@ evaluate <- function(y_true, y_pred = NULL, y_prob = NULL, metrics = NULL,
       BBrier = BBrier(y_true, y_prob),
       ECE = ECE(y_true, y_prob, n_bins),
       BECE = BECE(y_true, y_prob, n_bins),
-      LOGLOSS = LOGLOSS(y_true, y_prob)
+      LOGLOSS = LOGLOSS(y_true, y_prob),
+      ACSCORE = ACSCORE(y_true, y_pred),
+      HMNC = HMNC(y_true, y_pred),
+      IBA = IBA(y_true, y_pred, alpha, average, positive),
+      HMEASURE = HMEASURE(y_true, y_prob, average, positive)
     )
   }
   vapply(stats::setNames(metrics, metrics), value, numeric(1))

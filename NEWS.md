@@ -15,6 +15,9 @@
   filters synthetic samples from any source, and `oversampleNEATER()`.
 * `SMOTEWB()` has a `control` argument for the settings of the weak classifiers.
   The default gives the same results as before.
+* New metrics `ACSCORE()` (AC-score), `HMNC()`, `IBA()` (index of balanced
+  accuracy) and `HMEASURE()` (H-measure). `evaluate()` calculates them too, so its
+  default result has four more values.
 
 ## Imbalanced regression
 

@@ -113,7 +113,7 @@ predicted classes (`y_pred`) or class probabilities (`y_prob`):
 
 | Based on classes | Based on probabilities |
 |---|---|
-| `ACC()`, `BACC()`, `F1()`, `GMEAN()`, `MCC()`, `P4()`, `IAM()`, `KAPPA()`, `PRECISION()`, `RECALL()`, `SPECIFICITY()` | `ROCAUC()`, `PRAUC()`, `Brier()`, `PBrier()`, `BBrier()`, `ECE()`, `BECE()`, `LOGLOSS()` |
+| `ACC()`, `BACC()`, `F1()`, `GMEAN()`, `ACSCORE()`, `HMNC()`, `IBA()`, `MCC()`, `P4()`, `IAM()`, `KAPPA()`, `PRECISION()`, `RECALL()`, `SPECIFICITY()` | `ROCAUC()`, `PRAUC()`, `HMEASURE()`, `Brier()`, `PBrier()`, `BBrier()`, `ECE()`, `BECE()`, `LOGLOSS()` |
 
 Metrics defined for one class (`F1`, `P4`, `ROCAUC`, `PRAUC`, ...) have an
 `average` argument (`"binary"`, `"macro"`, `"micro"`, `"weighted"`). `evaluate()`

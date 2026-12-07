@@ -2,9 +2,13 @@
 
 `imbalanceKit` brings resampling methods, performance metrics and data
 complexity measures for imbalanced classification together. This article
-walks through a typical workflow on the `banana` data: look at the
-problem, resample, post-process the synthetic samples with DatRel, and
-check whether it helps a classifier.
+walks through a typical classification workflow on the `banana` data:
+look at the problem, resample, post-process the synthetic samples with
+DatRel, and check whether it helps a classifier. For a numeric target
+with rare values see
+[`?RAHyRL`](https://fatihsaglam.github.io/imbalanceKit/reference/RAHyRL.md)
+and
+[`?SMOTER`](https://fatihsaglam.github.io/imbalanceKit/reference/SMOTER.md).
 
 ``` r
 

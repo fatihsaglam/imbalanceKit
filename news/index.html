@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">imbalanceKit</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.2.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.2.0.9000</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -32,6 +32,34 @@
 
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="development version" id="imbalancekit-development-version">imbalanceKit (development version)<a class="anchor" aria-label="anchor" href="#imbalancekit-development-version"></a></h2>
+<ul><li>New oversampler <code><a href="../reference/DMIMSMOTE.html">DMIMSMOTE()</a></code> (Yamak, Sağlam &amp; Terzi, 2027) for imbalanced data with missing values. It accepts <code>NA</code> in <code>x</code>, imputes with <code>mice</code> (suggested package, only needed if there are missing values) and oversamples in the latent space of an encoder-decoder. The network is compiled C++ code, so no Python or deep learning library is needed. <code>train_on = "all"</code> trains the network with all classes; this option is not part of the published method.</li>
+<li>New oversampler <code><a href="../reference/DeepSMOTE.html">DeepSMOTE()</a></code> (Dablain et al., 2023), the version for tabular data with fully connected layers.</li>
+<li>New oversampler <code><a href="../reference/MIMOTE.html">MIMOTE()</a></code> (MI-MOTE, Shin et al., 2021). It accepts <code>NA</code> in <code>x</code>.</li>
+<li>New methods <code><a href="../reference/SMOTETomek.html">SMOTETomek()</a></code> and <code><a href="../reference/SMOTEENN.html">SMOTEENN()</a></code> (Batista et al., 2004), which remove samples after SMOTE.</li>
+<li>New post-processing method <code><a href="../reference/NEATER.html">NEATER()</a></code> (Almogahed &amp; Kakadiaris, 2015), which filters synthetic samples from any source, and <code><a href="../reference/oversampleNEATER.html">oversampleNEATER()</a></code>.</li>
+<li>
+<code><a href="../reference/SMOTEWB.html">SMOTEWB()</a></code> has a <code>control</code> argument for the settings of the weak classifiers. The default gives the same results as before.</li>
+</ul><div class="section level3">
+<h3 id="imbalanced-regression-development-version">Imbalanced regression<a class="anchor" aria-label="anchor" href="#imbalanced-regression-development-version"></a></h3>
+<p>The <code>ImbRegSamp</code> package is now part of <code>imbalanceKit</code>.</p>
+<ul><li>Resamplers for a numeric target: <code><a href="../reference/RAHyRL.html">RAHyRL()</a></code> (Sağlam &amp; Ulubayova, 2026), <code><a href="../reference/SMOTER.html">SMOTER()</a></code>, <code><a href="../reference/SMOGN.html">SMOGN()</a></code>, <code><a href="../reference/GSMOTER.html">GSMOTER()</a></code>, <code><a href="../reference/GNOR.html">GNOR()</a></code>, <code><a href="../reference/WERCS.html">WERCS()</a></code> and <code><a href="../reference/ROUS.html">ROUS()</a></code>.</li>
+<li>Relevance functions <code><a href="../reference/relevance_PCHIP.html">relevance_PCHIP()</a></code>, <code><a href="../reference/relevance_density.html">relevance_density()</a></code> and <code><a href="../reference/relevance_sigmoid.html">relevance_sigmoid()</a></code>, and <code><a href="../reference/analyzeImbalance.html">analyzeImbalance()</a></code>.</li>
+<li>Metrics <code><a href="../reference/metrics_regression.html">SERA()</a></code>, <code><a href="../reference/metrics_regression.html">WSSE()</a></code>, <code><a href="../reference/metrics_regression.html">WMSE()</a></code>, <code><a href="../reference/metrics_regression.html">WMAD()</a></code>, <code><a href="../reference/metrics_regression.html">WMAPE()</a></code>, <code><a href="../reference/metrics_regression.html">MU()</a></code>, <code><a href="../reference/metrics_regression.html">NMU()</a></code>, <code><a href="../reference/metrics_regression.html">precisionReg()</a></code>, <code><a href="../reference/metrics_regression.html">recallReg()</a></code> and <code><a href="../reference/metrics_regression.html">Fbeta()</a></code>.</li>
+</ul><p>Differences from <code>ImbRegSamp</code> 0.2.0:</p>
+<ul><li>The resamplers other than <code><a href="../reference/WERCS.html">WERCS()</a></code> give the same samples for the same seed, except with <code>rel_method = "density"</code>: densities are now calculated exactly instead of on a grid, and the <code>ks</code> package is not needed.</li>
+<li>
+<code><a href="../reference/WERCS.html">WERCS()</a></code> follows the algorithm of the paper: samples are replicated and removed with their relevance as weights, without a threshold. With <code>thresh_rel</code> it works on the groups of the other methods, and replications are fully weighted.</li>
+<li>
+<code><a href="../reference/metrics_regression.html">SERA()</a></code> is new.</li>
+<li>Metrics take <code>y_true</code> and <code>y_pred</code> instead of <code>truth</code> and <code>pred</code>.</li>
+<li>Features are always returned as a matrix, and <code>x_original</code> is ordered as lower rare, not rare, upper rare by all functions. <code>phi</code> of <code><a href="../reference/RAHyRL.html">RAHyRL()</a></code> is in the order of <code>y</code>, as in the other methods.</li>
+<li>
+<code><a href="../reference/RAHyRL.html">RAHyRL()</a></code> has a <code>control</code> argument for the settings of the trees.</li>
+<li>Missing values, non-numeric features and a target whose interquartile range is zero give an informative error.</li>
+</ul></div>
+</div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.2.0" id="imbalancekit-020">imbalanceKit 0.2.0<a class="anchor" aria-label="anchor" href="#imbalancekit-020"></a></h2><p class="text-muted">CRAN release: 2026-11-14</p>
 <ul><li>New vignette “Getting started with imbalanceKit” and the <code>banana</code> data set.</li>

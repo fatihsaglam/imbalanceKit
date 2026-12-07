@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">imbalanceKit</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.2.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.2.0.9000</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -61,10 +61,17 @@
 
         </dt>
         <dd>Bi-directional SMOTE (BiSMOTE, 2027)</dd>
+
+        <dt>
+
+          <code><a href="DMIMSMOTE.html">DMIMSMOTE()</a></code>
+
+        </dt>
+        <dd>Deep-Missing Indicator Multiple SMOTE (DMIMSMOTE, 2027)</dd>
       </dl></div><div class="section level2">
       <h2 id="procedures-built-on-a-base-method">Procedures built on a base method<a class="anchor" aria-label="anchor" href="#procedures-built-on-a-base-method"></a></h2>
 
-      <div class="section-desc"><p>DatRel moves synthetic samples back into their class region and can be applied to samples from any source. UGO uses a base oversampler together with a classifier.</p></div>
+      <div class="section-desc"><p>DatRel moves synthetic samples back into their class region and can be applied to samples from any source. NEATER removes unsafe synthetic samples instead of moving them. UGO uses a base oversampler together with a classifier.</p></div>
 
       <dl></dl></div><div class="section level2">
 
@@ -84,6 +91,20 @@
 
         </dt>
         <dd>Oversampling followed by DatRel (2025)</dd>
+
+        <dt>
+
+          <code><a href="NEATER.html">NEATER()</a></code>
+
+        </dt>
+        <dd>Filtering of Oversampled Data with Game Theory (NEATER, 2015)</dd>
+
+        <dt>
+
+          <code><a href="oversampleNEATER.html">oversampleNEATER()</a></code>
+
+        </dt>
+        <dd>Oversampling followed by NEATER (2015)</dd>
 
         <dt>
 
@@ -114,6 +135,20 @@
 
         </dt>
         <dd>Synthetic Minority Oversampling Technique (SMOTE, 2002)</dd>
+
+        <dt>
+
+          <code><a href="SMOTETomek.html">SMOTETomek()</a></code>
+
+        </dt>
+        <dd>SMOTE with Tomek Links (SMOTE-Tomek, 2004)</dd>
+
+        <dt>
+
+          <code><a href="SMOTEENN.html">SMOTEENN()</a></code>
+
+        </dt>
+        <dd>SMOTE with Edited Nearest Neighbors (SMOTE-ENN, 2004)</dd>
 
         <dt>
 
@@ -187,6 +222,20 @@
 
         <dt>
 
+          <code><a href="MIMOTE.html">MIMOTE()</a></code>
+
+        </dt>
+        <dd>Multiple Imputation-Based Minority Oversampling Technique (MI-MOTE, 2021)</dd>
+
+        <dt>
+
+          <code><a href="DeepSMOTE.html">DeepSMOTE()</a></code>
+
+        </dt>
+        <dd>DeepSMOTE: SMOTE in the Latent Space of an Encoder-Decoder (DeepSMOTE, 2023)</dd>
+
+        <dt>
+
           <code><a href="GQEO.html">GQEO()</a></code>
 
         </dt>
@@ -221,6 +270,108 @@
 
         </dt>
         <dd>Random Undersampling (RUS)</dd>
+      </dl></div><div class="section level2">
+      <h2 id="resampling-for-regression">Resampling for regression<a class="anchor" aria-label="anchor" href="#resampling-for-regression"></a></h2>
+
+      <div class="section-desc"><p>For a numeric target with rare values. Rare samples are oversampled and the others are undersampled. RAHyRL is developed by the package author.</p></div>
+
+      <dl></dl></div><div class="section level2">
+
+
+
+
+      <dl><dt>
+
+          <code><a href="RAHyRL.html">RAHyRL()</a></code>
+
+        </dt>
+        <dd>Robust Hybrid Resampling for Imbalanced Regression (RA-HyRL, 2026)</dd>
+
+        <dt>
+
+          <code><a href="SMOTER.html">SMOTER()</a></code>
+
+        </dt>
+        <dd>SMOTE for Regression (SMOTER, 2013)</dd>
+
+        <dt>
+
+          <code><a href="SMOGN.html">SMOGN()</a></code>
+
+        </dt>
+        <dd>SMOTE for Regression with Gaussian Noise (SMOGN, 2017)</dd>
+
+        <dt>
+
+          <code><a href="GNOR.html">GNOR()</a></code>
+
+        </dt>
+        <dd>Gaussian Noise Oversampling for Regression (GNOR, 2019)</dd>
+
+        <dt>
+
+          <code><a href="WERCS.html">WERCS()</a></code>
+
+        </dt>
+        <dd>Weighted Relevance-based Combination Strategy (WERCS, 2019)</dd>
+
+        <dt>
+
+          <code><a href="GSMOTER.html">GSMOTER()</a></code>
+
+        </dt>
+        <dd>Geometric SMOTE for Regression (GSMOTER, 2022)</dd>
+
+        <dt>
+
+          <code><a href="ROUS.html">ROUS()</a></code>
+
+        </dt>
+        <dd>Random Over- and Undersampling for Regression (ROUS)</dd>
+      </dl></div><div class="section level2">
+      <h2 id="relevance-and-metrics-for-regression">Relevance and metrics for regression<a class="anchor" aria-label="anchor" href="#relevance-and-metrics-for-regression"></a></h2>
+
+      <div class="section-desc"><p>Functions that determine rare target values, and metrics that use them.</p></div>
+
+      <dl></dl></div><div class="section level2">
+
+
+
+
+      <dl><dt>
+
+          <code><a href="analyzeImbalance.html">analyzeImbalance()</a></code>
+
+        </dt>
+        <dd>Imbalance of a Numeric Target</dd>
+
+        <dt>
+
+          <code><a href="relevance_PCHIP.html">relevance_PCHIP()</a></code>
+
+        </dt>
+        <dd>Piecewise Cubic Hermite Interpolating Polynomials</dd>
+
+        <dt>
+
+          <code><a href="relevance_density.html">relevance_density()</a></code>
+
+        </dt>
+        <dd>Relevance function based on density</dd>
+
+        <dt>
+
+          <code><a href="relevance_sigmoid.html">relevance_sigmoid()</a></code>
+
+        </dt>
+        <dd>Relevance function based on sigmoid</dd>
+
+        <dt>
+
+          <code><a href="metrics_regression.html">SERA()</a></code> <code><a href="metrics_regression.html">WSSE()</a></code> <code><a href="metrics_regression.html">WMSE()</a></code> <code><a href="metrics_regression.html">WMAD()</a></code> <code><a href="metrics_regression.html">WMAPE()</a></code> <code><a href="metrics_regression.html">MU()</a></code> <code><a href="metrics_regression.html">NMU()</a></code> <code><a href="metrics_regression.html">precisionReg()</a></code> <code><a href="metrics_regression.html">recallReg()</a></code> <code><a href="metrics_regression.html">Fbeta()</a></code>
+
+        </dt>
+        <dd>Performance Metrics for Imbalanced Regression</dd>
       </dl></div><div class="section level2">
       <h2 id="performance-evaluation">Performance evaluation<a class="anchor" aria-label="anchor" href="#performance-evaluation"></a></h2>
 

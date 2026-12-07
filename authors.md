@@ -7,14 +7,14 @@
 
 ## Citation
 
-Sağlam, F. (2026). imbalanceKit: Resampling Methods and Tools for
-Imbalanced Classification. R package version 0.2.0.
+Sağlam, F. (2026). imbalanceKit: Resampling for Imbalanced
+Classification and Regression. R package version 0.2.0.9000.
 
     @Manual{,
-      title = {imbalanceKit: Resampling Methods and Tools for Imbalanced Classification},
+      title = {imbalanceKit: Resampling for Imbalanced Classification and Regression},
       author = {Fatih Sağlam},
       year = {2026},
-      note = {R package version 0.2.0},
+      note = {R package version 0.2.0.9000},
       url = {https://github.com/fatihsaglam/imbalanceKit},
     }
 
@@ -76,6 +76,21 @@ Applications, 334, 134648. https://doi.org/10.1016/j.eswa.2026.134648
       doi = {10.1016/j.eswa.2026.134648},
     }
 
+Yamak, U., Sağlam, F., & Terzi, Y. (2027). A deep learning and
+SMOTE-based safe oversampling approach for informative missing data and
+class imbalance. Knowledge-Based Systems, 356, 117311.
+https://doi.org/10.1016/j.knosys.2026.117311
+
+    @Article{,
+      title = {A deep learning and SMOTE-based safe oversampling approach for informative missing data and class imbalance},
+      author = {Umut Yamak and Fatih Sağlam and Yüksel Terzi},
+      journal = {Knowledge-Based Systems},
+      year = {2027},
+      volume = {356},
+      pages = {117311},
+      doi = {10.1016/j.knosys.2026.117311},
+    }
+
 Sağlam, F. (2025). DatRel: a noise-tolerant data relocation approach for
 effective synthetic data generation in imbalanced classifiers. Machine
 Learning. https://doi.org/10.1007/s10994-025-06755-8
@@ -86,6 +101,22 @@ Learning. https://doi.org/10.1007/s10994-025-06755-8
       journal = {Machine Learning},
       year = {2025},
       doi = {10.1007/s10994-025-06755-8},
+    }
+
+Sağlam, F., & Ulubayova, F. (2026). RA-HyRL: a robust hybrid resampling
+method for imbalanced regression with instance labeling. Knowledge and
+Information Systems, 68(1), 237.
+https://doi.org/10.1007/s10115-026-02846-7
+
+    @Article{,
+      title = {RA-HyRL: a robust hybrid resampling method for imbalanced regression with instance labeling},
+      author = {Fatih Sağlam and Fatima Ulubayova},
+      journal = {Knowledge and Information Systems},
+      year = {2026},
+      volume = {68},
+      number = {1},
+      pages = {237},
+      doi = {10.1007/s10115-026-02846-7},
     }
 
 Hussein, A. S., Diallo, B., & Liu, J. (2019). EBSMOTE: Evaluation-based
@@ -165,4 +196,63 @@ Neurocomputing, 654, 131321.
       year = {2025},
       volume = {654},
       pages = {131321},
+    }
+
+Dablain, D., Krawczyk, B., & Chawla, N. V. (2023). DeepSMOTE: Fusing
+deep learning and SMOTE for imbalanced data. IEEE Transactions on Neural
+Networks and Learning Systems, 34(9), 6390-6404.
+https://doi.org/10.1109/TNNLS.2021.3136503
+
+    @Article{,
+      title = {DeepSMOTE: Fusing deep learning and SMOTE for imbalanced data},
+      author = {D. Dablain and B. Krawczyk and N. V. Chawla},
+      journal = {IEEE Transactions on Neural Networks and Learning Systems},
+      year = {2023},
+      volume = {34},
+      number = {9},
+      pages = {6390--6404},
+      doi = {10.1109/TNNLS.2021.3136503},
+    }
+
+Shin, K., Han, J., & Kang, S. (2021). MI-MOTE: Multiple imputation-based
+minority oversampling technique for imbalanced and incomplete data
+classification. Information Sciences, 575, 80-89.
+
+    @Article{,
+      title = {MI-MOTE: Multiple imputation-based minority oversampling technique for imbalanced and incomplete data classification},
+      author = {K. Shin and J. Han and S. Kang},
+      journal = {Information Sciences},
+      year = {2021},
+      volume = {575},
+      pages = {80--89},
+      doi = {10.1016/j.ins.2021.06.043},
+    }
+
+Batista, G. E., Prati, R. C., & Monard, M. C. (2004). A study of the
+behavior of several methods for balancing machine learning training
+data. ACM SIGKDD Explorations Newsletter, 6(1), 20-29.
+
+    @Article{,
+      title = {A study of the behavior of several methods for balancing machine learning training data},
+      author = {G. E. Batista and R. C. Prati and M. C. Monard},
+      journal = {ACM SIGKDD Explorations Newsletter},
+      year = {2004},
+      volume = {6},
+      number = {1},
+      pages = {20--29},
+    }
+
+Almogahed, B. A., & Kakadiaris, I. A. (2015). NEATER: filtering of
+over-sampled data using non-cooperative game theory. Soft Computing,
+19(11), 3301-3322. https://doi.org/10.1007/s00500-014-1484-5
+
+    @Article{,
+      title = {NEATER: filtering of over-sampled data using non-cooperative game theory},
+      author = {B. A. Almogahed and I. A. Kakadiaris},
+      journal = {Soft Computing},
+      year = {2015},
+      volume = {19},
+      number = {11},
+      pages = {3301--3322},
+      doi = {10.1007/s00500-014-1484-5},
     }

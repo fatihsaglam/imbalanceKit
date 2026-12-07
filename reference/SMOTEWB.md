@@ -12,6 +12,7 @@ SMOTEWB(
   class_weights = NULL,
   k_max = NULL,
   ovRate = 1,
+  control = rpart::rpart.control(minsplit = 3, cp = 0.01, maxdepth = 30),
   ...
 )
 ```
@@ -49,6 +50,12 @@ SMOTEWB(
   the size of the largest class (halves are rounded up). Default is 1
   meaning full balance. A vector with one value per class is also
   accepted.
+
+- control:
+
+  settings of the weak classifiers (classification trees), see
+  [`rpart.control`](https://rdrr.io/pkg/rpart/man/rpart.control.html).
+  They affect which samples are considered as noise.
 
 - ...:
 

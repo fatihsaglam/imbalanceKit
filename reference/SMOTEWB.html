@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">imbalanceKit</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.2.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.2.0.9000</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -46,6 +46,7 @@
 <span>  class_weights <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  k_max <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  ovRate <span class="op">=</span> <span class="fl">1</span>,</span>
+<span>  control <span class="op">=</span> <span class="fu">rpart</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/rpart/man/rpart.control.html" class="external-link">rpart.control</a></span><span class="op">(</span>minsplit <span class="op">=</span> <span class="fl">3</span>, cp <span class="op">=</span> <span class="fl">0.01</span>, maxdepth <span class="op">=</span> <span class="fl">30</span><span class="op">)</span>,</span>
 <span>  <span class="va">...</span></span>
 <span><span class="op">)</span></span></code></pre></div>
     </div>
@@ -83,6 +84,12 @@ positive and \(2\times n_{pos}/n\) for negative class.</p></dd>
 <code>round(ovRate * (n_max - n_j))</code> synthetic samples, where <code>n_max</code> is
 the size of the largest class (halves are rounded up). Default is 1 meaning
 full balance. A vector with one value per class is also accepted.</p></dd>
+
+
+<dt id="arg-control">control<a class="anchor" aria-label="anchor" href="#arg-control"></a></dt>
+<dd><p>settings of the weak classifiers (classification trees), see
+<code><a href="https://rdrr.io/pkg/rpart/man/rpart.control.html" class="external-link">rpart.control</a></code>. They affect which samples are considered
+as noise.</p></dd>
 
 
 <dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a></dt>

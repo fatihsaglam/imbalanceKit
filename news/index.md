@@ -1,5 +1,95 @@
 # Changelog
 
+## imbalanceKit (development version)
+
+- New oversampler
+  [`DMIMSMOTE()`](https://fatihsaglam.github.io/imbalanceKit/reference/DMIMSMOTE.md)
+  (Yamak, Sağlam & Terzi, 2027) for imbalanced data with missing values.
+  It accepts `NA` in `x`, imputes with `mice` (suggested package, only
+  needed if there are missing values) and oversamples in the latent
+  space of an encoder-decoder. The network is compiled C++ code, so no
+  Python or deep learning library is needed. `train_on = "all"` trains
+  the network with all classes; this option is not part of the published
+  method.
+- New oversampler
+  [`DeepSMOTE()`](https://fatihsaglam.github.io/imbalanceKit/reference/DeepSMOTE.md)
+  (Dablain et al., 2023), the version for tabular data with fully
+  connected layers.
+- New oversampler
+  [`MIMOTE()`](https://fatihsaglam.github.io/imbalanceKit/reference/MIMOTE.md)
+  (MI-MOTE, Shin et al., 2021). It accepts `NA` in `x`.
+- New methods
+  [`SMOTETomek()`](https://fatihsaglam.github.io/imbalanceKit/reference/SMOTETomek.md)
+  and
+  [`SMOTEENN()`](https://fatihsaglam.github.io/imbalanceKit/reference/SMOTEENN.md)
+  (Batista et al., 2004), which remove samples after SMOTE.
+- New post-processing method
+  [`NEATER()`](https://fatihsaglam.github.io/imbalanceKit/reference/NEATER.md)
+  (Almogahed & Kakadiaris, 2015), which filters synthetic samples from
+  any source, and
+  [`oversampleNEATER()`](https://fatihsaglam.github.io/imbalanceKit/reference/oversampleNEATER.md).
+- [`SMOTEWB()`](https://fatihsaglam.github.io/imbalanceKit/reference/SMOTEWB.md)
+  has a `control` argument for the settings of the weak classifiers. The
+  default gives the same results as before.
+
+### Imbalanced regression
+
+The `ImbRegSamp` package is now part of `imbalanceKit`.
+
+- Resamplers for a numeric target:
+  [`RAHyRL()`](https://fatihsaglam.github.io/imbalanceKit/reference/RAHyRL.md)
+  (Sağlam & Ulubayova, 2026),
+  [`SMOTER()`](https://fatihsaglam.github.io/imbalanceKit/reference/SMOTER.md),
+  [`SMOGN()`](https://fatihsaglam.github.io/imbalanceKit/reference/SMOGN.md),
+  [`GSMOTER()`](https://fatihsaglam.github.io/imbalanceKit/reference/GSMOTER.md),
+  [`GNOR()`](https://fatihsaglam.github.io/imbalanceKit/reference/GNOR.md),
+  [`WERCS()`](https://fatihsaglam.github.io/imbalanceKit/reference/WERCS.md)
+  and
+  [`ROUS()`](https://fatihsaglam.github.io/imbalanceKit/reference/ROUS.md).
+- Relevance functions
+  [`relevance_PCHIP()`](https://fatihsaglam.github.io/imbalanceKit/reference/relevance_PCHIP.md),
+  [`relevance_density()`](https://fatihsaglam.github.io/imbalanceKit/reference/relevance_density.md)
+  and
+  [`relevance_sigmoid()`](https://fatihsaglam.github.io/imbalanceKit/reference/relevance_sigmoid.md),
+  and
+  [`analyzeImbalance()`](https://fatihsaglam.github.io/imbalanceKit/reference/analyzeImbalance.md).
+- Metrics
+  [`SERA()`](https://fatihsaglam.github.io/imbalanceKit/reference/metrics_regression.md),
+  [`WSSE()`](https://fatihsaglam.github.io/imbalanceKit/reference/metrics_regression.md),
+  [`WMSE()`](https://fatihsaglam.github.io/imbalanceKit/reference/metrics_regression.md),
+  [`WMAD()`](https://fatihsaglam.github.io/imbalanceKit/reference/metrics_regression.md),
+  [`WMAPE()`](https://fatihsaglam.github.io/imbalanceKit/reference/metrics_regression.md),
+  [`MU()`](https://fatihsaglam.github.io/imbalanceKit/reference/metrics_regression.md),
+  [`NMU()`](https://fatihsaglam.github.io/imbalanceKit/reference/metrics_regression.md),
+  [`precisionReg()`](https://fatihsaglam.github.io/imbalanceKit/reference/metrics_regression.md),
+  [`recallReg()`](https://fatihsaglam.github.io/imbalanceKit/reference/metrics_regression.md)
+  and
+  [`Fbeta()`](https://fatihsaglam.github.io/imbalanceKit/reference/metrics_regression.md).
+
+Differences from `ImbRegSamp` 0.2.0:
+
+- The resamplers other than
+  [`WERCS()`](https://fatihsaglam.github.io/imbalanceKit/reference/WERCS.md)
+  give the same samples for the same seed, except with
+  `rel_method = "density"`: densities are now calculated exactly instead
+  of on a grid, and the `ks` package is not needed.
+- [`WERCS()`](https://fatihsaglam.github.io/imbalanceKit/reference/WERCS.md)
+  follows the algorithm of the paper: samples are replicated and removed
+  with their relevance as weights, without a threshold. With
+  `thresh_rel` it works on the groups of the other methods, and
+  replications are fully weighted.
+- [`SERA()`](https://fatihsaglam.github.io/imbalanceKit/reference/metrics_regression.md)
+  is new.
+- Metrics take `y_true` and `y_pred` instead of `truth` and `pred`.
+- Features are always returned as a matrix, and `x_original` is ordered
+  as lower rare, not rare, upper rare by all functions. `phi` of
+  [`RAHyRL()`](https://fatihsaglam.github.io/imbalanceKit/reference/RAHyRL.md)
+  is in the order of `y`, as in the other methods.
+- [`RAHyRL()`](https://fatihsaglam.github.io/imbalanceKit/reference/RAHyRL.md)
+  has a `control` argument for the settings of the trees.
+- Missing values, non-numeric features and a target whose interquartile
+  range is zero give an informative error.
+
 ## imbalanceKit 0.2.0
 
 CRAN release: 2026-11-14

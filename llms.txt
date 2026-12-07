@@ -1,15 +1,17 @@
 # imbalanceKit
 
-Resampling methods and tools for imbalanced classification in R.
+Resampling methods and tools for imbalanced classification and
+regression in R.
 
 `imbalanceKit` brings the resampling methods of the author together in
 one package. It continues the
 [SMOTEWB](https://CRAN.R-project.org/package=SMOTEWB) package and also
 includes the data relocation approach of the `imbalanceDatRel` package,
-so that package is not needed any more. It adds newer methods. All
-resamplers take a feature matrix `x` and a factor class variable `y`,
-and return a list with the resampled data (`x_new`, `y_new`) and the
-generated synthetic samples (`x_syn`, `y_syn`).
+so that package is not needed any more. The methods for imbalanced
+regression come from the `ImbRegSamp` package. All resamplers for
+classification take a feature matrix `x` and a factor class variable
+`y`, and return a list with the resampled data (`x_new`, `y_new`) and
+the generated synthetic samples (`x_syn`, `y_syn`).
 
 ## Installation
 
@@ -36,6 +38,7 @@ Every method name below is followed by the **year** of its publication.
 | Year | Function | Method | Reference |
 |----|----|----|----|
 | 2002 | [`SMOTE()`](https://fatihsaglam.github.io/imbalanceKit/reference/SMOTE.md) | Synthetic minority oversampling technique | Chawla et al. (2002), *JAIR* |
+| 2004 | [`SMOTETomek()`](https://fatihsaglam.github.io/imbalanceKit/reference/SMOTETomek.md), [`SMOTEENN()`](https://fatihsaglam.github.io/imbalanceKit/reference/SMOTEENN.md) | SMOTE followed by cleaning with Tomek links or edited nearest neighbours | Batista et al. (2004), *SIGKDD Explorations* |
 | 2005 | [`BLSMOTE()`](https://fatihsaglam.github.io/imbalanceKit/reference/BLSMOTE.md) | Borderline-SMOTE | Han et al. (2005), *ICIC* |
 | 2008 | [`ADASYN()`](https://fatihsaglam.github.io/imbalanceKit/reference/ADASYN.md) | Adaptive synthetic sampling | He et al. (2008), *IJCNN* |
 | 2009 | [`SLSMOTE()`](https://fatihsaglam.github.io/imbalanceKit/reference/SLSMOTE.md) | Safe-level SMOTE | Bunkhumpornpat et al. (2009), *PAKDD* |
@@ -46,21 +49,25 @@ Every method name below is followed by the **year** of its publication.
 | 2019 | [`EBSMOTE()`](https://fatihsaglam.github.io/imbalanceKit/reference/EBSMOTE.md) | Evaluation-based SMOTE | Hussein et al. (2019), *ISKE* |
 | 2020 | [`SyMProD()`](https://fatihsaglam.github.io/imbalanceKit/reference/SyMProD.md) | Synthetic minority based on probabilistic distribution | Kunakorntum et al. (2020), *IEEE Access* |
 | 2021 | [`RadiusSMOTE()`](https://fatihsaglam.github.io/imbalanceKit/reference/RadiusSMOTE.md) | Radius-SMOTE | Pradipta et al. (2021), *IEEE Access* |
+| 2021 | [`MIMOTE()`](https://fatihsaglam.github.io/imbalanceKit/reference/MIMOTE.md) | Multiple imputation-based minority oversampling, for data with missing values | Shin et al. (2021), *Information Sciences* |
 | 2022 | [`SMOTEWB()`](https://fatihsaglam.github.io/imbalanceKit/reference/SMOTEWB.md) | SMOTE with boosting | Sağlam & Cengiz (2022), *Expert Systems with Applications* |
+| 2023 | [`DeepSMOTE()`](https://fatihsaglam.github.io/imbalanceKit/reference/DeepSMOTE.md) | SMOTE in the latent space of an encoder-decoder | Dablain et al. (2023), *IEEE TNNLS* |
 | 2025 | [`MCSMOTE()`](https://fatihsaglam.github.io/imbalanceKit/reference/MCSMOTE.md) | Markov chain (transition matrix driven) SMOTE | Sağlam & Cengiz (2025), *Applied Soft Computing* |
 | 2025 | [`VSSMOTE()`](https://fatihsaglam.github.io/imbalanceKit/reference/VSSMOTE.md) | VS-SMOTE (high-value spaces) | Qiu et al. (2025), *Neurocomputing* |
 | 2025 | [`GQEO()`](https://fatihsaglam.github.io/imbalanceKit/reference/GQEO.md) | Quadrilateral element oversampling | Dai et al. (2025), *Neural Networks* |
 | 2025 | [`LEAO()`](https://fatihsaglam.github.io/imbalanceKit/reference/LEAO.md) | Local entropy-adversarial oversampling | Tao (2025), *Neurocomputing* |
 | 2027 | [`BiSMOTE()`](https://fatihsaglam.github.io/imbalanceKit/reference/BiSMOTE.md) | Bi-directional SMOTE | Sağlam & Yamak (2027), *Expert Systems with Applications* |
+| 2027 | [`DMIMSMOTE()`](https://fatihsaglam.github.io/imbalanceKit/reference/DMIMSMOTE.md) | Deep-missing indicator multiple SMOTE, for data with missing values | Yamak, Sağlam & Terzi (2027), *Knowledge-Based Systems* |
 | – | [`ROS()`](https://fatihsaglam.github.io/imbalanceKit/reference/ROS.md), [`RUS()`](https://fatihsaglam.github.io/imbalanceKit/reference/RUS.md) | Random over- and undersampling | classical |
 
 ### Methods built on top of other resamplers
 
-These two are not resamplers by themselves: they *use* a base
-oversampling method.
+These are not resamplers by themselves: they *use* a base oversampling
+method.
 
 | Year | Function | Method | What it needs |
 |----|----|----|----|
+| 2015 | [`NEATER()`](https://fatihsaglam.github.io/imbalanceKit/reference/NEATER.md) | Game theoretic filter, a post-processing step: removes synthetic samples that more likely belong to another class (Almogahed & Kakadiaris, 2015, *Soft Computing*) | `x`, `y` and any synthetic samples `x_syn`, `y_syn` ([`oversampleNEATER()`](https://fatihsaglam.github.io/imbalanceKit/reference/oversampleNEATER.md) runs a base oversampler first) |
 | 2025 | [`DatRel()`](https://fatihsaglam.github.io/imbalanceKit/reference/DatRel.md) | Data relocation, a post-processing step: moves synthetic samples that fall outside the class region back into it (Sağlam, 2025, *Machine Learning*) | `x`, `y` and any synthetic samples `x_syn`, `y_syn` ([`oversampleDatRel()`](https://fatihsaglam.github.io/imbalanceKit/reference/oversampleDatRel.md) runs a base oversampler first) |
 | 2026 | [`UGO()`](https://fatihsaglam.github.io/imbalanceKit/reference/UGO.md) | Uncertainty guided oversampling (Sağlam & Cengiz, 2026, *Knowledge-Based Systems*) | a base `type` and a `classifier` |
 
@@ -69,6 +76,54 @@ has seven built-in classifiers (`"CART"`, `"RF"`, `"LogReg"`, `"KNN"`,
 `"NaiveBayes"`, `"LDA"`, `"NNET"`) and accepts any function
 `function(x_train, y_train, x_test, ...)` that returns class
 probabilities.
+
+## Imbalanced regression
+
+These methods are for a numeric target with rare values. A relevance
+function decides which values are rare; rare samples are oversampled and
+the others are undersampled.
+[`WERCS()`](https://fatihsaglam.github.io/imbalanceKit/reference/WERCS.md)
+uses the relevance values directly, without a threshold.
+
+| Year | Function | Method | Reference |
+|----|----|----|----|
+| 2013 | [`SMOTER()`](https://fatihsaglam.github.io/imbalanceKit/reference/SMOTER.md) | SMOTE for regression | Torgo et al. (2013), *EPIA* |
+| 2017 | [`SMOGN()`](https://fatihsaglam.github.io/imbalanceKit/reference/SMOGN.md) | SMOTER combined with Gaussian noise | Branco et al. (2017), *PMLR* |
+| 2019 | [`GNOR()`](https://fatihsaglam.github.io/imbalanceKit/reference/GNOR.md), [`WERCS()`](https://fatihsaglam.github.io/imbalanceKit/reference/WERCS.md) | Gaussian noise; relevance weighted random resampling | Branco et al. (2019), *Neurocomputing* |
+| 2022 | [`GSMOTER()`](https://fatihsaglam.github.io/imbalanceKit/reference/GSMOTER.md) | Geometric SMOTE for regression | Camacho et al. (2022), *Expert Systems with Applications* |
+| 2026 | [`RAHyRL()`](https://fatihsaglam.github.io/imbalanceKit/reference/RAHyRL.md) | Robust hybrid resampling with instance labeling | Sağlam & Ulubayova (2026), *Knowledge and Information Systems* |
+| – | [`ROUS()`](https://fatihsaglam.github.io/imbalanceKit/reference/ROUS.md) | Random over- and undersampling | classical |
+
+Relevance functions are
+[`relevance_PCHIP()`](https://fatihsaglam.github.io/imbalanceKit/reference/relevance_PCHIP.md)
+(default),
+[`relevance_density()`](https://fatihsaglam.github.io/imbalanceKit/reference/relevance_density.md)
+and
+[`relevance_sigmoid()`](https://fatihsaglam.github.io/imbalanceKit/reference/relevance_sigmoid.md);
+[`analyzeImbalance()`](https://fatihsaglam.github.io/imbalanceKit/reference/analyzeImbalance.md)
+shows the resulting groups. Metrics are
+[`SERA()`](https://fatihsaglam.github.io/imbalanceKit/reference/metrics_regression.md),
+[`WSSE()`](https://fatihsaglam.github.io/imbalanceKit/reference/metrics_regression.md),
+[`WMSE()`](https://fatihsaglam.github.io/imbalanceKit/reference/metrics_regression.md),
+[`WMAD()`](https://fatihsaglam.github.io/imbalanceKit/reference/metrics_regression.md),
+[`WMAPE()`](https://fatihsaglam.github.io/imbalanceKit/reference/metrics_regression.md),
+[`MU()`](https://fatihsaglam.github.io/imbalanceKit/reference/metrics_regression.md),
+[`NMU()`](https://fatihsaglam.github.io/imbalanceKit/reference/metrics_regression.md),
+[`precisionReg()`](https://fatihsaglam.github.io/imbalanceKit/reference/metrics_regression.md),
+[`recallReg()`](https://fatihsaglam.github.io/imbalanceKit/reference/metrics_regression.md)
+and
+[`Fbeta()`](https://fatihsaglam.github.io/imbalanceKit/reference/metrics_regression.md).
+
+``` r
+
+set.seed(1)
+x <- rnorm(200)
+y <- 2 + x^2 + rnorm(200)
+
+analyzeImbalance(x, y, verbose = TRUE)
+m <- RAHyRL(x, y)
+table(m$groups_new)
+```
 
 ## Metrics
 
@@ -156,17 +211,24 @@ resampled data together with the synthetic samples.
   : Markov Chain SMOTE (MCSMOTE, 2025)
 - [`BiSMOTE()`](https://fatihsaglam.github.io/imbalanceKit/reference/BiSMOTE.md)
   : Bi-directional SMOTE (BiSMOTE, 2027)
+- [`DMIMSMOTE()`](https://fatihsaglam.github.io/imbalanceKit/reference/DMIMSMOTE.md)
+  : Deep-Missing Indicator Multiple SMOTE (DMIMSMOTE, 2027)
 
 ## Procedures built on a base method
 
 DatRel moves synthetic samples back into their class region and can be
-applied to samples from any source. UGO uses a base oversampler together
+applied to samples from any source. NEATER removes unsafe synthetic
+samples instead of moving them. UGO uses a base oversampler together
 with a classifier.
 
 - [`DatRel()`](https://fatihsaglam.github.io/imbalanceKit/reference/DatRel.md)
   : Data Relocation (DatRel, 2025)
 - [`oversampleDatRel()`](https://fatihsaglam.github.io/imbalanceKit/reference/oversampleDatRel.md)
   : Oversampling followed by DatRel (2025)
+- [`NEATER()`](https://fatihsaglam.github.io/imbalanceKit/reference/NEATER.md)
+  : Filtering of Oversampled Data with Game Theory (NEATER, 2015)
+- [`oversampleNEATER()`](https://fatihsaglam.github.io/imbalanceKit/reference/oversampleNEATER.md)
+  : Oversampling followed by NEATER (2015)
 - [`UGO()`](https://fatihsaglam.github.io/imbalanceKit/reference/UGO.md)
   : Uncertainty Guided Oversampling (UGO, 2026)
 
@@ -178,6 +240,10 @@ Listed by year of publication.
   : Random Oversampling (ROS)
 - [`SMOTE()`](https://fatihsaglam.github.io/imbalanceKit/reference/SMOTE.md)
   : Synthetic Minority Oversampling Technique (SMOTE, 2002)
+- [`SMOTETomek()`](https://fatihsaglam.github.io/imbalanceKit/reference/SMOTETomek.md)
+  : SMOTE with Tomek Links (SMOTE-Tomek, 2004)
+- [`SMOTEENN()`](https://fatihsaglam.github.io/imbalanceKit/reference/SMOTEENN.md)
+  : SMOTE with Edited Nearest Neighbors (SMOTE-ENN, 2004)
 - [`BLSMOTE()`](https://fatihsaglam.github.io/imbalanceKit/reference/BLSMOTE.md)
   : Borderline-SMOTE (BLSMOTE, 2005)
 - [`ADASYN()`](https://fatihsaglam.github.io/imbalanceKit/reference/ADASYN.md)
@@ -199,6 +265,12 @@ Listed by year of publication.
   2020)
 - [`RadiusSMOTE()`](https://fatihsaglam.github.io/imbalanceKit/reference/RadiusSMOTE.md)
   : Radius-SMOTE (RadiusSMOTE, 2021)
+- [`MIMOTE()`](https://fatihsaglam.github.io/imbalanceKit/reference/MIMOTE.md)
+  : Multiple Imputation-Based Minority Oversampling Technique (MI-MOTE,
+  2021)
+- [`DeepSMOTE()`](https://fatihsaglam.github.io/imbalanceKit/reference/DeepSMOTE.md)
+  : DeepSMOTE: SMOTE in the Latent Space of an Encoder-Decoder
+  (DeepSMOTE, 2023)
 - [`GQEO()`](https://fatihsaglam.github.io/imbalanceKit/reference/GQEO.md)
   : Quadrilateral Element Oversampling (GQEO, 2025)
 - [`LEAO()`](https://fatihsaglam.github.io/imbalanceKit/reference/LEAO.md)
@@ -210,6 +282,50 @@ Listed by year of publication.
 
 - [`RUS()`](https://fatihsaglam.github.io/imbalanceKit/reference/RUS.md)
   : Random Undersampling (RUS)
+
+## Resampling for regression
+
+For a numeric target with rare values. Rare samples are oversampled and
+the others are undersampled. RAHyRL is developed by the package author.
+
+- [`RAHyRL()`](https://fatihsaglam.github.io/imbalanceKit/reference/RAHyRL.md)
+  : Robust Hybrid Resampling for Imbalanced Regression (RA-HyRL, 2026)
+- [`SMOTER()`](https://fatihsaglam.github.io/imbalanceKit/reference/SMOTER.md)
+  : SMOTE for Regression (SMOTER, 2013)
+- [`SMOGN()`](https://fatihsaglam.github.io/imbalanceKit/reference/SMOGN.md)
+  : SMOTE for Regression with Gaussian Noise (SMOGN, 2017)
+- [`GNOR()`](https://fatihsaglam.github.io/imbalanceKit/reference/GNOR.md)
+  : Gaussian Noise Oversampling for Regression (GNOR, 2019)
+- [`WERCS()`](https://fatihsaglam.github.io/imbalanceKit/reference/WERCS.md)
+  : Weighted Relevance-based Combination Strategy (WERCS, 2019)
+- [`GSMOTER()`](https://fatihsaglam.github.io/imbalanceKit/reference/GSMOTER.md)
+  : Geometric SMOTE for Regression (GSMOTER, 2022)
+- [`ROUS()`](https://fatihsaglam.github.io/imbalanceKit/reference/ROUS.md)
+  : Random Over- and Undersampling for Regression (ROUS)
+
+## Relevance and metrics for regression
+
+Functions that determine rare target values, and metrics that use them.
+
+- [`analyzeImbalance()`](https://fatihsaglam.github.io/imbalanceKit/reference/analyzeImbalance.md)
+  : Imbalance of a Numeric Target
+- [`relevance_PCHIP()`](https://fatihsaglam.github.io/imbalanceKit/reference/relevance_PCHIP.md)
+  : Piecewise Cubic Hermite Interpolating Polynomials
+- [`relevance_density()`](https://fatihsaglam.github.io/imbalanceKit/reference/relevance_density.md)
+  : Relevance function based on density
+- [`relevance_sigmoid()`](https://fatihsaglam.github.io/imbalanceKit/reference/relevance_sigmoid.md)
+  : Relevance function based on sigmoid
+- [`SERA()`](https://fatihsaglam.github.io/imbalanceKit/reference/metrics_regression.md)
+  [`WSSE()`](https://fatihsaglam.github.io/imbalanceKit/reference/metrics_regression.md)
+  [`WMSE()`](https://fatihsaglam.github.io/imbalanceKit/reference/metrics_regression.md)
+  [`WMAD()`](https://fatihsaglam.github.io/imbalanceKit/reference/metrics_regression.md)
+  [`WMAPE()`](https://fatihsaglam.github.io/imbalanceKit/reference/metrics_regression.md)
+  [`MU()`](https://fatihsaglam.github.io/imbalanceKit/reference/metrics_regression.md)
+  [`NMU()`](https://fatihsaglam.github.io/imbalanceKit/reference/metrics_regression.md)
+  [`precisionReg()`](https://fatihsaglam.github.io/imbalanceKit/reference/metrics_regression.md)
+  [`recallReg()`](https://fatihsaglam.github.io/imbalanceKit/reference/metrics_regression.md)
+  [`Fbeta()`](https://fatihsaglam.github.io/imbalanceKit/reference/metrics_regression.md)
+  : Performance Metrics for Imbalanced Regression
 
 ## Performance evaluation
 

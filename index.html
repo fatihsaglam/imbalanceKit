@@ -4,16 +4,16 @@
 <meta charset="UTF-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-<title>Resampling Methods and Tools for Imbalanced Classification • imbalanceKit</title>
+<title>Resampling for Imbalanced Classification and Regression • imbalanceKit</title>
 <script src="deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <link href="deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet">
 <script src="deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="deps/Source_Sans_3-0.5.0/font.css" rel="stylesheet">
 <link href="deps/Fira_Mono-0.5.0/font.css" rel="stylesheet">
 <link href="deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
-<script src="deps/headroom-0.11.0/headroom.min.js"></script><script src="deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="deps/search-1.0.0/fuse.min.js"></script><script src="deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="pkgdown.js"></script><meta property="og:title" content="Resampling Methods and Tools for Imbalanced Classification">
-<meta name="description" content="A collection of resampling methods for class imbalance in classification problems. Includes the oversampling methods SMOTE with boosting (SMOTEWB) by F. Sağlam and M. A. Cengiz (2022) &lt;doi:10.1016/j.eswa.2022.117023&gt;, Markov chain SMOTE (MCSMOTE) by F. Sağlam and M. A. Cengiz (2025) &lt;doi:10.1016/j.asoc.2025.113906&gt;, uncertainty guided oversampling (UGO) by F. Sağlam and M. A. Cengiz (2026) &lt;doi:10.1016/j.knosys.2026.115886&gt;, and bi-directional SMOTE (BiSMOTE) by F. Sağlam and U. Yamak (2027) &lt;doi:10.1016/j.eswa.2026.134648&gt;, and the data relocation approach DatRel by F. Sağlam (2025) &lt;doi:10.1007/s10994-025-06755-8&gt;, which can also be applied to synthetic samples from any other source, together with commonly used alternatives such as SMOTE, ADASYN, Borderline-SMOTE, Safe-Level-SMOTE, Radius-SMOTE, VS-SMOTE, geometric SMOTE, random oversampling and undersampling. The methods share the same interface: they take a feature matrix and a factor class variable and return the resampled data together with the synthetic samples. The package also provides performance metrics for imbalanced classification and data complexity measures of class imbalance, class overlap and noise.">
-<meta property="og:description" content="A collection of resampling methods for class imbalance in classification problems. Includes the oversampling methods SMOTE with boosting (SMOTEWB) by F. Sağlam and M. A. Cengiz (2022) &lt;doi:10.1016/j.eswa.2022.117023&gt;, Markov chain SMOTE (MCSMOTE) by F. Sağlam and M. A. Cengiz (2025) &lt;doi:10.1016/j.asoc.2025.113906&gt;, uncertainty guided oversampling (UGO) by F. Sağlam and M. A. Cengiz (2026) &lt;doi:10.1016/j.knosys.2026.115886&gt;, and bi-directional SMOTE (BiSMOTE) by F. Sağlam and U. Yamak (2027) &lt;doi:10.1016/j.eswa.2026.134648&gt;, and the data relocation approach DatRel by F. Sağlam (2025) &lt;doi:10.1007/s10994-025-06755-8&gt;, which can also be applied to synthetic samples from any other source, together with commonly used alternatives such as SMOTE, ADASYN, Borderline-SMOTE, Safe-Level-SMOTE, Radius-SMOTE, VS-SMOTE, geometric SMOTE, random oversampling and undersampling. The methods share the same interface: they take a feature matrix and a factor class variable and return the resampled data together with the synthetic samples. The package also provides performance metrics for imbalanced classification and data complexity measures of class imbalance, class overlap and noise.">
+<script src="deps/headroom-0.11.0/headroom.min.js"></script><script src="deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="deps/search-1.0.0/fuse.min.js"></script><script src="deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="pkgdown.js"></script><meta property="og:title" content="Resampling for Imbalanced Classification and Regression">
+<meta name="description" content="A collection of resampling methods for class imbalance in classification problems. Includes the oversampling methods SMOTE with boosting (SMOTEWB) by F. Sağlam and M. A. Cengiz (2022) &lt;doi:10.1016/j.eswa.2022.117023&gt;, Markov chain SMOTE (MCSMOTE) by F. Sağlam and M. A. Cengiz (2025) &lt;doi:10.1016/j.asoc.2025.113906&gt;, uncertainty guided oversampling (UGO) by F. Sağlam and M. A. Cengiz (2026) &lt;doi:10.1016/j.knosys.2026.115886&gt;, bi-directional SMOTE (BiSMOTE) by F. Sağlam and U. Yamak (2027) &lt;doi:10.1016/j.eswa.2026.134648&gt;, and deep-missing indicator multiple SMOTE (DMIMSMOTE) for data with missing values by U. Yamak, F. Sağlam and Y. Terzi (2027) &lt;doi:10.1016/j.knosys.2026.117311&gt;, and the data relocation approach DatRel by F. Sağlam (2025) &lt;doi:10.1007/s10994-025-06755-8&gt;, which can also be applied to synthetic samples from any other source, together with commonly used alternatives such as SMOTE, ADASYN, Borderline-SMOTE, Safe-Level-SMOTE, Radius-SMOTE, VS-SMOTE, geometric SMOTE, random oversampling and undersampling. The methods for classification share the same interface: they take a feature matrix and a factor class variable and return the resampled data together with the synthetic samples. The package also provides performance metrics for imbalanced classification and data complexity measures of class imbalance, class overlap and noise. For regression problems with rare target values it includes the robust hybrid resampling method RA-HyRL by F. Sağlam and F. Ulubayova (2026) &lt;doi:10.1007/s10115-026-02846-7&gt;, SMOTER, SMOGN, geometric SMOTE for regression, Gaussian noise and random resampling, relevance functions and performance metrics.">
+<meta property="og:description" content="A collection of resampling methods for class imbalance in classification problems. Includes the oversampling methods SMOTE with boosting (SMOTEWB) by F. Sağlam and M. A. Cengiz (2022) &lt;doi:10.1016/j.eswa.2022.117023&gt;, Markov chain SMOTE (MCSMOTE) by F. Sağlam and M. A. Cengiz (2025) &lt;doi:10.1016/j.asoc.2025.113906&gt;, uncertainty guided oversampling (UGO) by F. Sağlam and M. A. Cengiz (2026) &lt;doi:10.1016/j.knosys.2026.115886&gt;, bi-directional SMOTE (BiSMOTE) by F. Sağlam and U. Yamak (2027) &lt;doi:10.1016/j.eswa.2026.134648&gt;, and deep-missing indicator multiple SMOTE (DMIMSMOTE) for data with missing values by U. Yamak, F. Sağlam and Y. Terzi (2027) &lt;doi:10.1016/j.knosys.2026.117311&gt;, and the data relocation approach DatRel by F. Sağlam (2025) &lt;doi:10.1007/s10994-025-06755-8&gt;, which can also be applied to synthetic samples from any other source, together with commonly used alternatives such as SMOTE, ADASYN, Borderline-SMOTE, Safe-Level-SMOTE, Radius-SMOTE, VS-SMOTE, geometric SMOTE, random oversampling and undersampling. The methods for classification share the same interface: they take a feature matrix and a factor class variable and return the resampled data together with the synthetic samples. The package also provides performance metrics for imbalanced classification and data complexity measures of class imbalance, class overlap and noise. For regression problems with rare target values it includes the robust hybrid resampling method RA-HyRL by F. Sağlam and F. Ulubayova (2026) &lt;doi:10.1007/s10115-026-02846-7&gt;, SMOTER, SMOGN, geometric SMOTE for regression, Gaussian noise and random resampling, relevance functions and performance metrics.">
 </head>
 <body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
@@ -23,7 +23,7 @@
 
     <a class="navbar-brand me-2" href="index.html">imbalanceKit</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.2.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.2.0.9000</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -51,8 +51,8 @@
 <div class="section level1">
 <div class="page-header"><h1 id="imbalancekit">imbalanceKit<a class="anchor" aria-label="anchor" href="#imbalancekit"></a>
 </h1></div>
-<p>Resampling methods and tools for imbalanced classification in R.</p>
-<p><code>imbalanceKit</code> brings the resampling methods of the author together in one package. It continues the <a href="https://CRAN.R-project.org/package=SMOTEWB" class="external-link">SMOTEWB</a> package and also includes the data relocation approach of the <code>imbalanceDatRel</code> package, so that package is not needed any more. It adds newer methods. All resamplers take a feature matrix <code>x</code> and a factor class variable <code>y</code>, and return a list with the resampled data (<code>x_new</code>, <code>y_new</code>) and the generated synthetic samples (<code>x_syn</code>, <code>y_syn</code>).</p>
+<p>Resampling methods and tools for imbalanced classification and regression in R.</p>
+<p><code>imbalanceKit</code> brings the resampling methods of the author together in one package. It continues the <a href="https://CRAN.R-project.org/package=SMOTEWB" class="external-link">SMOTEWB</a> package and also includes the data relocation approach of the <code>imbalanceDatRel</code> package, so that package is not needed any more. The methods for imbalanced regression come from the <code>ImbRegSamp</code> package. All resamplers for classification take a feature matrix <code>x</code> and a factor class variable <code>y</code>, and return a list with the resampled data (<code>x_new</code>, <code>y_new</code>) and the generated synthetic samples (<code>x_syn</code>, <code>y_syn</code>).</p>
 <div class="section level2">
 <h2 id="installation">Installation<a class="anchor" aria-label="anchor" href="#installation"></a>
 </h2>
@@ -92,6 +92,15 @@
 <td><code><a href="reference/SMOTE.html">SMOTE()</a></code></td>
 <td>Synthetic minority oversampling technique</td>
 <td>Chawla et al. (2002), <em>JAIR</em>
+</td>
+</tr>
+<tr>
+<td>2004</td>
+<td>
+<code><a href="reference/SMOTETomek.html">SMOTETomek()</a></code>, <code><a href="reference/SMOTEENN.html">SMOTEENN()</a></code>
+</td>
+<td>SMOTE followed by cleaning with Tomek links or edited nearest neighbours</td>
+<td>Batista et al. (2004), <em>SIGKDD Explorations</em>
 </td>
 </tr>
 <tr>
@@ -165,10 +174,24 @@
 </td>
 </tr>
 <tr>
+<td>2021</td>
+<td><code><a href="reference/MIMOTE.html">MIMOTE()</a></code></td>
+<td>Multiple imputation-based minority oversampling, for data with missing values</td>
+<td>Shin et al. (2021), <em>Information Sciences</em>
+</td>
+</tr>
+<tr>
 <td>2022</td>
 <td><code><a href="reference/SMOTEWB.html">SMOTEWB()</a></code></td>
 <td>SMOTE with boosting</td>
 <td>Sağlam &amp; Cengiz (2022), <em>Expert Systems with Applications</em>
+</td>
+</tr>
+<tr>
+<td>2023</td>
+<td><code><a href="reference/DeepSMOTE.html">DeepSMOTE()</a></code></td>
+<td>SMOTE in the latent space of an encoder-decoder</td>
+<td>Dablain et al. (2023), <em>IEEE TNNLS</em>
 </td>
 </tr>
 <tr>
@@ -207,6 +230,13 @@
 </td>
 </tr>
 <tr>
+<td>2027</td>
+<td><code><a href="reference/DMIMSMOTE.html">DMIMSMOTE()</a></code></td>
+<td>Deep-missing indicator multiple SMOTE, for data with missing values</td>
+<td>Yamak, Sağlam &amp; Terzi (2027), <em>Knowledge-Based Systems</em>
+</td>
+</tr>
+<tr>
 <td>–</td>
 <td>
 <code><a href="reference/ROS.html">ROS()</a></code>, <code><a href="reference/RUS.html">RUS()</a></code>
@@ -220,7 +250,7 @@
 <div class="section level3">
 <h3 id="methods-built-on-top-of-other-resamplers">Methods built on top of other resamplers<a class="anchor" aria-label="anchor" href="#methods-built-on-top-of-other-resamplers"></a>
 </h3>
-<p>These two are not resamplers by themselves: they <em>use</em> a base oversampling method.</p>
+<p>These are not resamplers by themselves: they <em>use</em> a base oversampling method.</p>
 <table class="table">
 <colgroup>
 <col width="25%">
@@ -235,6 +265,13 @@
 <th>What it needs</th>
 </tr></thead>
 <tbody>
+<tr>
+<td>2015</td>
+<td><code><a href="reference/NEATER.html">NEATER()</a></code></td>
+<td>Game theoretic filter, a post-processing step: removes synthetic samples that more likely belong to another class (Almogahed &amp; Kakadiaris, 2015, <em>Soft Computing</em>)</td>
+<td>
+<code>x</code>, <code>y</code> and any synthetic samples <code>x_syn</code>, <code>y_syn</code> (<code><a href="reference/oversampleNEATER.html">oversampleNEATER()</a></code> runs a base oversampler first)</td>
+</tr>
 <tr>
 <td>2025</td>
 <td><code><a href="reference/DatRel.html">DatRel()</a></code></td>
@@ -253,6 +290,79 @@
 </table>
 <p><code><a href="reference/UGO.html">UGO()</a></code> has seven built-in classifiers (<code>"CART"</code>, <code>"RF"</code>, <code>"LogReg"</code>, <code>"KNN"</code>, <code>"NaiveBayes"</code>, <code>"LDA"</code>, <code>"NNET"</code>) and accepts any function <code>function(x_train, y_train, x_test, ...)</code> that returns class probabilities.</p>
 </div>
+</div>
+<div class="section level2">
+<h2 id="imbalanced-regression">Imbalanced regression<a class="anchor" aria-label="anchor" href="#imbalanced-regression"></a>
+</h2>
+<p>These methods are for a numeric target with rare values. A relevance function decides which values are rare; rare samples are oversampled and the others are undersampled. <code><a href="reference/WERCS.html">WERCS()</a></code> uses the relevance values directly, without a threshold.</p>
+<table class="table">
+<colgroup>
+<col width="25%">
+<col width="25%">
+<col width="25%">
+<col width="25%">
+</colgroup>
+<thead><tr>
+<th>Year</th>
+<th>Function</th>
+<th>Method</th>
+<th>Reference</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>2013</td>
+<td><code><a href="reference/SMOTER.html">SMOTER()</a></code></td>
+<td>SMOTE for regression</td>
+<td>Torgo et al. (2013), <em>EPIA</em>
+</td>
+</tr>
+<tr>
+<td>2017</td>
+<td><code><a href="reference/SMOGN.html">SMOGN()</a></code></td>
+<td>SMOTER combined with Gaussian noise</td>
+<td>Branco et al. (2017), <em>PMLR</em>
+</td>
+</tr>
+<tr>
+<td>2019</td>
+<td>
+<code><a href="reference/GNOR.html">GNOR()</a></code>, <code><a href="reference/WERCS.html">WERCS()</a></code>
+</td>
+<td>Gaussian noise; relevance weighted random resampling</td>
+<td>Branco et al. (2019), <em>Neurocomputing</em>
+</td>
+</tr>
+<tr>
+<td>2022</td>
+<td><code><a href="reference/GSMOTER.html">GSMOTER()</a></code></td>
+<td>Geometric SMOTE for regression</td>
+<td>Camacho et al. (2022), <em>Expert Systems with Applications</em>
+</td>
+</tr>
+<tr>
+<td>2026</td>
+<td><code><a href="reference/RAHyRL.html">RAHyRL()</a></code></td>
+<td>Robust hybrid resampling with instance labeling</td>
+<td>Sağlam &amp; Ulubayova (2026), <em>Knowledge and Information Systems</em>
+</td>
+</tr>
+<tr>
+<td>–</td>
+<td><code><a href="reference/ROUS.html">ROUS()</a></code></td>
+<td>Random over- and undersampling</td>
+<td>classical</td>
+</tr>
+</tbody>
+</table>
+<p>Relevance functions are <code><a href="reference/relevance_PCHIP.html">relevance_PCHIP()</a></code> (default), <code><a href="reference/relevance_density.html">relevance_density()</a></code> and <code><a href="reference/relevance_sigmoid.html">relevance_sigmoid()</a></code>; <code><a href="reference/analyzeImbalance.html">analyzeImbalance()</a></code> shows the resulting groups. Metrics are <code><a href="reference/metrics_regression.html">SERA()</a></code>, <code><a href="reference/metrics_regression.html">WSSE()</a></code>, <code><a href="reference/metrics_regression.html">WMSE()</a></code>, <code><a href="reference/metrics_regression.html">WMAD()</a></code>, <code><a href="reference/metrics_regression.html">WMAPE()</a></code>, <code><a href="reference/metrics_regression.html">MU()</a></code>, <code><a href="reference/metrics_regression.html">NMU()</a></code>, <code><a href="reference/metrics_regression.html">precisionReg()</a></code>, <code><a href="reference/metrics_regression.html">recallReg()</a></code> and <code><a href="reference/metrics_regression.html">Fbeta()</a></code>.</p>
+<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/Random.html" class="external-link">set.seed</a></span><span class="op">(</span><span class="fl">1</span><span class="op">)</span></span>
+<span><span class="va">x</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/Normal.html" class="external-link">rnorm</a></span><span class="op">(</span><span class="fl">200</span><span class="op">)</span></span>
+<span><span class="va">y</span> <span class="op">&lt;-</span> <span class="fl">2</span> <span class="op">+</span> <span class="va">x</span><span class="op">^</span><span class="fl">2</span> <span class="op">+</span> <span class="fu"><a href="https://rdrr.io/r/stats/Normal.html" class="external-link">rnorm</a></span><span class="op">(</span><span class="fl">200</span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu"><a href="reference/analyzeImbalance.html">analyzeImbalance</a></span><span class="op">(</span><span class="va">x</span>, <span class="va">y</span>, verbose <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
+<span><span class="va">m</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/RAHyRL.html">RAHyRL</a></span><span class="op">(</span><span class="va">x</span>, <span class="va">y</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/table.html" class="external-link">table</a></span><span class="op">(</span><span class="va">m</span><span class="op">$</span><span class="va">groups_new</span><span class="op">)</span></span></code></pre></div>
 </div>
 <div class="section level2">
 <h2 id="metrics">Metrics<a class="anchor" aria-label="anchor" href="#metrics"></a>
@@ -277,7 +387,7 @@
 </tr></tbody>
 </table>
 <p>Metrics defined for one class (<code>F1</code>, <code>P4</code>, <code>ROCAUC</code>, <code>PRAUC</code>, …) have an <code>average</code> argument (<code>"binary"</code>, <code>"macro"</code>, <code>"micro"</code>, <code>"weighted"</code>). <code><a href="reference/evaluate.html">evaluate()</a></code> calculates all of them, or the selected <code>metrics</code>, in one call.</p>
-<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="reference/evaluate.html">evaluate</a></span><span class="op">(</span><span class="va">y_true</span>, y_prob <span class="op">=</span> <span class="va">prob</span><span class="op">)</span>                         <span class="co"># everything</span></span>
 <span><span class="fu"><a href="reference/evaluate.html">evaluate</a></span><span class="op">(</span><span class="va">y_true</span>, y_prob <span class="op">=</span> <span class="va">prob</span>, metrics <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"MCC"</span>, <span class="st">"IAM"</span>, <span class="st">"BECE"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
 </div>
@@ -326,14 +436,14 @@
 </tr>
 </tbody>
 </table>
-<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="reference/complexity.html">complexity</a></span><span class="op">(</span><span class="va">x</span>, <span class="va">y</span><span class="op">)</span>                                  <span class="co"># everything</span></span>
 <span><span class="fu"><a href="reference/complexity.html">complexity</a></span><span class="op">(</span><span class="va">x</span>, <span class="va">y</span>, measures <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"IR"</span>, <span class="st">"R"</span>, <span class="st">"R_aug"</span>, <span class="st">"N4"</span><span class="op">)</span>, seed <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span></code></pre></div>
 </div>
 <div class="section level2">
 <h2 id="example">Example<a class="anchor" aria-label="anchor" href="#example"></a>
 </h2>
-<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://fatihsaglam.github.io/imbalanceKit/">imbalanceKit</a></span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/Random.html" class="external-link">set.seed</a></span><span class="op">(</span><span class="fl">1</span><span class="op">)</span></span>

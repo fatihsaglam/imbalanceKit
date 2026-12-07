@@ -57,6 +57,10 @@ metrics at once.</p>
 <span></span>
 <span><span class="fu">GMEAN</span><span class="op">(</span><span class="va">y_true</span>, <span class="va">y_pred</span><span class="op">)</span></span>
 <span></span>
+<span><span class="fu">ACSCORE</span><span class="op">(</span><span class="va">y_true</span>, <span class="va">y_pred</span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu">HMNC</span><span class="op">(</span><span class="va">y_true</span>, <span class="va">y_pred</span><span class="op">)</span></span>
+<span></span>
 <span><span class="fu">MCC</span><span class="op">(</span><span class="va">y_true</span>, <span class="va">y_pred</span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu">KAPPA</span><span class="op">(</span><span class="va">y_true</span>, <span class="va">y_pred</span><span class="op">)</span></span>
@@ -73,9 +77,13 @@ metrics at once.</p>
 <span></span>
 <span><span class="fu">P4</span><span class="op">(</span><span class="va">y_true</span>, <span class="va">y_pred</span>, average <span class="op">=</span> <span class="st">"auto"</span>, positive <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span></span>
 <span></span>
+<span><span class="fu">IBA</span><span class="op">(</span><span class="va">y_true</span>, <span class="va">y_pred</span>, alpha <span class="op">=</span> <span class="fl">0.05</span>, average <span class="op">=</span> <span class="st">"auto"</span>, positive <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span></span>
+<span></span>
 <span><span class="fu">ROCAUC</span><span class="op">(</span><span class="va">y_true</span>, <span class="va">y_prob</span>, average <span class="op">=</span> <span class="st">"auto"</span>, positive <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu">PRAUC</span><span class="op">(</span><span class="va">y_true</span>, <span class="va">y_prob</span>, average <span class="op">=</span> <span class="st">"auto"</span>, positive <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu">HMEASURE</span><span class="op">(</span><span class="va">y_true</span>, <span class="va">y_prob</span>, average <span class="op">=</span> <span class="st">"auto"</span>, positive <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu">Brier</span><span class="op">(</span><span class="va">y_true</span>, <span class="va">y_prob</span>, positive <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span></span>
 <span></span>
@@ -117,6 +125,12 @@ The default <code>"auto"</code> is <code>"binary"</code> for two classes and
 smallest class of <code>y_true</code>.</p></dd>
 
 
+<dt id="arg-alpha">alpha<a class="anchor" aria-label="anchor" href="#arg-alpha"></a></dt>
+<dd><p>weight of the dominance in <code>IBA</code>, between 0 and 1. With 0,
+<code>IBA</code> is the geometric mean of sensitivity and specificity. Default is
+0.05.</p></dd>
+
+
 <dt id="arg-y-prob">y_prob<a class="anchor" aria-label="anchor" href="#arg-y-prob"></a></dt>
 <dd><p>predicted class probabilities: a matrix with one column per
 class (named after the levels of <code>y_true</code>, or in level order), or, for
@@ -138,6 +152,15 @@ two classes, a vector with the probability of <code>positive</code>.</p></dd>
 <li><p><code>BACC</code>: balanced accuracy, the mean recall over the classes.</p></li>
 <li><p><code>GMEAN</code>: geometric mean of the class recalls (for two classes
   \(\sqrt{sensitivity \cdot specificity}\)).</p></li>
+<li><p><code>ACSCORE</code>: AC-score (Wu and Cannistraci, 2025), the harmonic
+  mean of sensitivity and specificity. For more than two classes it is
+  calculated here as the harmonic mean of the class recalls.</p></li>
+<li><p><code>HMNC</code>: harmonic mean of recall and selectivity normalized in
+  class labels (Burduk, 2020). It is a weighted harmonic mean of the class
+  recalls \(r_k\) with weights that are inversely proportional to the class
+  sizes \(n_k\), \(\sum_k (1/n_k) / \sum_k (1/(n_k r_k))\), so the recall
+  of the smallest class has the largest weight. The paper defines it for
+  two classes; the same formula is used here for more.</p></li>
 <li><p><code>MCC</code>: Matthews correlation coefficient, in the multi-class form
   of Gorodkin (2004).</p></li>
 <li><p><code>KAPPA</code>: Cohen's kappa.</p></li>
@@ -150,11 +173,23 @@ two classes, a vector with the probability of <code>positive</code>.</p></dd>
   classes that do not occur in <code>y_true</code> are ignored by <code>"macro"</code>
   and <code>"weighted"</code>. Micro averaged <code>F1</code>, <code>PRECISION</code> and
   <code>RECALL</code> equal <code>ACC</code>.</p></li>
+<li><p><code>IBA</code>: index of balanced accuracy of the geometric mean
+  (Garcia et al., 2010), \((1 + \alpha (TPR - TNR)) \sqrt{TPR \cdot TNR}\).
+  It prefers the classifier with the higher sensitivity among those with the
+  same geometric mean. Combined with <code>average</code>.</p></li>
 </ul><p>Metrics based on probabilities:</p><ul><li><p><code>ROCAUC</code>: area under the ROC curve. Multi-class values are
   one-versus-rest and combined with <code>average</code>.</p></li>
 <li><p><code>PRAUC</code>: area under the precision-recall curve, calculated as
   average precision. Multi-class values are one-versus-rest and combined with
   <code>average</code>.</p></li>
+<li><p><code>HMEASURE</code>: H-measure (Hand, 2009), an alternative to the area
+  under the ROC curve that uses the same distribution of misclassification
+  costs for all classifiers. The distribution is
+  \(Beta(1 + \pi_1, 1 + \pi_0)\) (Hand and Anagnostopoulos, 2014), where
+  \(\pi_1\) is the proportion of the positive class. It is 1 for a perfect
+  ranking and 0 for a ranking that is not better than assigning all
+  observations to one class. Multi-class values are one-versus-rest and
+  combined with <code>average</code>.</p></li>
 <li><p><code>Brier</code>: the Brier score, the mean over observations of the sum
   over classes of the squared differences between the probabilities and the
   one-hot true class. Lies in \([0, 2]\); for two classes it is twice
@@ -187,6 +222,20 @@ arXiv:2210.11997.</p>
 <p>Ahmadian, S. et al. (2024). Superior scoring rules for probabilistic
 evaluation of single-label multi-class classification tasks.
 arXiv:2407.17697.</p>
+<p>Wu, Y. and Cannistraci, C. V. (2025). Accuracy score for evaluation of
+classification on imbalanced data. Preprints, 202501.2178.</p>
+<p>Burduk, R. (2020). Classification performance metric for imbalance data based
+on recall and selectivity normalized in class labels. arXiv:2006.13319.
+Published in 2023 as: Recall and selectivity normalized in class labels as a
+classification performance metric. IEEE International Conference on Data
+Mining Workshops, 894-902.</p>
+<p>Garcia, V., Mollineda, R. A. and Sanchez, J. S. (2010). Theoretical analysis
+of a performance measure for imbalanced data. 20th International Conference
+on Pattern Recognition, 617-620.</p>
+<p>Hand, D. J. (2009). Measuring classifier performance: a coherent alternative
+to the area under the ROC curve. Machine Learning, 77, 103-123.</p>
+<p>Hand, D. J. and Anagnostopoulos, C. (2014). A better Beta for the H measure
+of classification performance. Pattern Recognition Letters, 40, 41-46.</p>
     </div>
 
     <div class="section level2">

@@ -14,7 +14,8 @@ evaluate(
   metrics = NULL,
   average = "auto",
   positive = NULL,
-  n_bins = 10
+  n_bins = 10,
+  alpha = 0.05
 )
 ```
 
@@ -41,7 +42,7 @@ evaluate(
   calculates all metrics that the inputs allow: without `y_prob` only
   the metrics based on predicted classes.
 
-- average, positive, n_bins:
+- average, positive, n_bins, alpha:
 
   see
   [`metrics`](https://fatihsaglam.github.io/imbalanceKit/reference/metrics.md).
@@ -54,9 +55,10 @@ a named numeric vector.
 
 The available metrics are `ACC`, `BACC`, `F1`, `GMEAN`, `MCC`, `ROCAUC`,
 `PRAUC`, `Brier`, `PBrier`, `BBrier`, `ECE`, `BECE`, `P4`, `IAM`,
-`PRECISION`, `RECALL`, `SPECIFICITY`, `KAPPA` and `LOGLOSS`. `average`
-is used by `F1`, `P4`, `PRECISION`, `RECALL`, `SPECIFICITY`, `ROCAUC`
-and `PRAUC`; the other metrics are defined for any number of classes.
+`PRECISION`, `RECALL`, `SPECIFICITY`, `KAPPA`, `LOGLOSS`, `ACSCORE`,
+`HMNC`, `IBA` and `HMEASURE`. `average` is used by `F1`, `P4`,
+`PRECISION`, `RECALL`, `SPECIFICITY`, `IBA`, `ROCAUC`, `PRAUC` and
+`HMEASURE`; the other metrics are defined for any number of classes.
 
 ## Examples
 
@@ -71,8 +73,8 @@ evaluate(y_true, y_prob = p_pos, positive = "pos")
 #>   0.3387313   0.2759018   0.3609018   0.3367819   0.1215861   0.1082395 
 #>          P4         IAM   PRECISION      RECALL SPECIFICITY       KAPPA 
 #>   0.5471759   0.1061305   0.2682927   0.7333333   0.8378378   0.3179539 
-#>     LOGLOSS 
-#>   0.4386952 
+#>     LOGLOSS     ACSCORE        HMNC         IBA    HMEASURE 
+#>   0.4386952   0.7821101   0.7402583   0.7797501   0.2649540 
 evaluate(y_true, y_prob = p_pos, positive = "pos", metrics = c("MCC", "IAM", "BECE"))
 #>       MCC       IAM      BECE 
 #> 0.3726553 0.1061305 0.1082395 

@@ -49,7 +49,8 @@ metrics in one call."></head><body>
 <span>  metrics <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  average <span class="op">=</span> <span class="st">"auto"</span>,</span>
 <span>  positive <span class="op">=</span> <span class="cn">NULL</span>,</span>
-<span>  n_bins <span class="op">=</span> <span class="fl">10</span></span>
+<span>  n_bins <span class="op">=</span> <span class="fl">10</span>,</span>
+<span>  alpha <span class="op">=</span> <span class="fl">0.05</span></span>
 <span><span class="op">)</span></span></code></pre></div>
     </div>
 
@@ -78,7 +79,7 @@ Needed for the probability based metrics.</p></dd>
 <code>y_prob</code> only the metrics based on predicted classes.</p></dd>
 
 
-<dt id="arg-average-positive-n-bins">average, positive, n_bins<a class="anchor" aria-label="anchor" href="#arg-average-positive-n-bins"></a></dt>
+<dt id="arg-average-positive-n-bins-alpha">average, positive, n_bins, alpha<a class="anchor" aria-label="anchor" href="#arg-average-positive-n-bins-alpha"></a></dt>
 <dd><p>see <code><a href="metrics.html">metrics</a></code>.</p></dd>
 
 </dl></div>
@@ -91,10 +92,11 @@ Needed for the probability based metrics.</p></dd>
     <p>The available metrics are <code>ACC</code>, <code>BACC</code>, <code>F1</code>, <code>GMEAN</code>,
 <code>MCC</code>, <code>ROCAUC</code>, <code>PRAUC</code>, <code>Brier</code>, <code>PBrier</code>,
 <code>BBrier</code>, <code>ECE</code>, <code>BECE</code>, <code>P4</code>, <code>IAM</code>,
-<code>PRECISION</code>, <code>RECALL</code>, <code>SPECIFICITY</code>, <code>KAPPA</code> and
-<code>LOGLOSS</code>. <code>average</code> is used by <code>F1</code>, <code>P4</code>,
-<code>PRECISION</code>, <code>RECALL</code>, <code>SPECIFICITY</code>, <code>ROCAUC</code> and
-<code>PRAUC</code>; the other metrics are defined for any number of classes.</p>
+<code>PRECISION</code>, <code>RECALL</code>, <code>SPECIFICITY</code>, <code>KAPPA</code>,
+<code>LOGLOSS</code>, <code>ACSCORE</code>, <code>HMNC</code>, <code>IBA</code> and
+<code>HMEASURE</code>. <code>average</code> is used by <code>F1</code>, <code>P4</code>,
+<code>PRECISION</code>, <code>RECALL</code>, <code>SPECIFICITY</code>, <code>IBA</code>,
+<code>ROCAUC</code>, <code>PRAUC</code> and <code>HMEASURE</code>; the other metrics are defined for any number of classes.</p>
     </div>
 
     <div class="section level2">
@@ -109,8 +111,8 @@ Needed for the probability based metrics.</p></dd>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   0.3387313   0.2759018   0.3609018   0.3367819   0.1215861   0.1082395 </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>          P4         IAM   PRECISION      RECALL SPECIFICITY       KAPPA </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   0.5471759   0.1061305   0.2682927   0.7333333   0.8378378   0.3179539 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>     LOGLOSS </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   0.4386952 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>     LOGLOSS     ACSCORE        HMNC         IBA    HMEASURE </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   0.4386952   0.7821101   0.7402583   0.7797501   0.2649540 </span>
 <span class="r-in"><span><span class="fu">evaluate</span><span class="op">(</span><span class="va">y_true</span>, y_prob <span class="op">=</span> <span class="va">p_pos</span>, positive <span class="op">=</span> <span class="st">"pos"</span>, metrics <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"MCC"</span>, <span class="st">"IAM"</span>, <span class="st">"BECE"</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>       MCC       IAM      BECE </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 0.3726553 0.1061305 0.1082395 </span>

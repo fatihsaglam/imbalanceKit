@@ -31,6 +31,16 @@
 - [`SMOTEWB()`](https://fatihsaglam.github.io/imbalanceKit/reference/SMOTEWB.md)
   has a `control` argument for the settings of the weak classifiers. The
   default gives the same results as before.
+- New metrics
+  [`ACSCORE()`](https://fatihsaglam.github.io/imbalanceKit/reference/metrics.md)
+  (AC-score),
+  [`HMNC()`](https://fatihsaglam.github.io/imbalanceKit/reference/metrics.md),
+  [`IBA()`](https://fatihsaglam.github.io/imbalanceKit/reference/metrics.md)
+  (index of balanced accuracy) and
+  [`HMEASURE()`](https://fatihsaglam.github.io/imbalanceKit/reference/metrics.md)
+  (H-measure).
+  [`evaluate()`](https://fatihsaglam.github.io/imbalanceKit/reference/evaluate.md)
+  calculates them too, so its default result has four more values.
 
 ### Imbalanced regression
 

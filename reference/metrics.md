@@ -16,6 +16,10 @@ BACC(y_true, y_pred)
 
 GMEAN(y_true, y_pred)
 
+ACSCORE(y_true, y_pred)
+
+HMNC(y_true, y_pred)
+
 MCC(y_true, y_pred)
 
 KAPPA(y_true, y_pred)
@@ -32,9 +36,13 @@ SPECIFICITY(y_true, y_pred, average = "auto", positive = NULL)
 
 P4(y_true, y_pred, average = "auto", positive = NULL)
 
+IBA(y_true, y_pred, alpha = 0.05, average = "auto", positive = NULL)
+
 ROCAUC(y_true, y_prob, average = "auto", positive = NULL)
 
 PRAUC(y_true, y_prob, average = "auto", positive = NULL)
+
+HMEASURE(y_true, y_prob, average = "auto", positive = NULL)
 
 Brier(y_true, y_prob, positive = NULL)
 
@@ -73,6 +81,11 @@ LOGLOSS(y_true, y_prob, positive = NULL)
   the positive class of the binary versions. Default is the smallest
   class of `y_true`.
 
+- alpha:
+
+  weight of the dominance in `IBA`, between 0 and 1. With 0, `IBA` is
+  the geometric mean of sensitivity and specificity. Default is 0.05.
+
 - y_prob:
 
   predicted class probabilities: a matrix with one column per class
@@ -99,6 +112,17 @@ Metrics based on predicted classes:
 - `GMEAN`: geometric mean of the class recalls (for two classes
   \\\sqrt{sensitivity \cdot specificity}\\).
 
+- `ACSCORE`: AC-score (Wu and Cannistraci, 2025), the harmonic mean of
+  sensitivity and specificity. For more than two classes it is
+  calculated here as the harmonic mean of the class recalls.
+
+- `HMNC`: harmonic mean of recall and selectivity normalized in class
+  labels (Burduk, 2020). It is a weighted harmonic mean of the class
+  recalls \\r_k\\ with weights that are inversely proportional to the
+  class sizes \\n_k\\, \\\sum_k (1/n_k) / \sum_k (1/(n_k r_k))\\, so the
+  recall of the smallest class has the largest weight. The paper defines
+  it for two classes; the same formula is used here for more.
+
 - `MCC`: Matthews correlation coefficient, in the multi-class form of
   Gorodkin (2004).
 
@@ -113,6 +137,11 @@ Metrics based on predicted classes:
   occur in `y_true` are ignored by `"macro"` and `"weighted"`. Micro
   averaged `F1`, `PRECISION` and `RECALL` equal `ACC`.
 
+- `IBA`: index of balanced accuracy of the geometric mean (Garcia et
+  al., 2010), \\(1 + \alpha (TPR - TNR)) \sqrt{TPR \cdot TNR}\\. It
+  prefers the classifier with the higher sensitivity among those with
+  the same geometric mean. Combined with `average`.
+
 Metrics based on probabilities:
 
 - `ROCAUC`: area under the ROC curve. Multi-class values are
@@ -120,6 +149,15 @@ Metrics based on probabilities:
 
 - `PRAUC`: area under the precision-recall curve, calculated as average
   precision. Multi-class values are one-versus-rest and combined with
+  `average`.
+
+- `HMEASURE`: H-measure (Hand, 2009), an alternative to the area under
+  the ROC curve that uses the same distribution of misclassification
+  costs for all classifiers. The distribution is \\Beta(1 + \pi_1, 1 +
+  \pi_0)\\ (Hand and Anagnostopoulos, 2014), where \\\pi_1\\ is the
+  proportion of the positive class. It is 1 for a perfect ranking and 0
+  for a ranking that is not better than assigning all observations to
+  one class. Multi-class values are one-versus-rest and combined with
   `average`.
 
 - `Brier`: the Brier score, the mean over observations of the sum over
@@ -163,6 +201,27 @@ arXiv:2210.11997.
 Ahmadian, S. et al. (2024). Superior scoring rules for probabilistic
 evaluation of single-label multi-class classification tasks.
 arXiv:2407.17697.
+
+Wu, Y. and Cannistraci, C. V. (2025). Accuracy score for evaluation of
+classification on imbalanced data. Preprints, 202501.2178.
+
+Burduk, R. (2020). Classification performance metric for imbalance data
+based on recall and selectivity normalized in class labels.
+arXiv:2006.13319. Published in 2023 as: Recall and selectivity
+normalized in class labels as a classification performance metric. IEEE
+International Conference on Data Mining Workshops, 894-902.
+
+Garcia, V., Mollineda, R. A. and Sanchez, J. S. (2010). Theoretical
+analysis of a performance measure for imbalanced data. 20th
+International Conference on Pattern Recognition, 617-620.
+
+Hand, D. J. (2009). Measuring classifier performance: a coherent
+alternative to the area under the ROC curve. Machine Learning, 77,
+103-123.
+
+Hand, D. J. and Anagnostopoulos, C. (2014). A better Beta for the H
+measure of classification performance. Pattern Recognition Letters, 40,
+41-46.
 
 ## Examples
 

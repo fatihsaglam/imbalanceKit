@@ -5,3 +5,11 @@ cover_pcccd_cpp <- function(thresh, D, radii) {
     .Call(`_imbalanceKit_cover_pcccd_cpp`, thresh, D, radii)
 }
 
+train_autoencoder_cpp <- function(X, layers, batch_size, epochs, lr) {
+    .Call(`_imbalanceKit_train_autoencoder_cpp`, X, layers, batch_size, epochs, lr)
+}
+
+train_deepsmote_cpp <- function(X, group, n_group, layers, batch_size, epochs, lr) {
+    .Call(`_imbalanceKit_train_deepsmote_cpp`, X, group, n_group, layers, batch_size, epochs, lr)
+}
+

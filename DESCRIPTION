@@ -1,7 +1,7 @@
 Package: imbalanceKit
 Type: Package
 Title: Resampling Methods and Tools for Imbalanced Classification
-Version: 0.2.0
+Version: 0.2.0.9000
 Authors@R: 
     c(person("Fatih", "Saglam", email = "saglamf89@gmail.com", 
     role = c("aut", "cre"), 
@@ -12,8 +12,12 @@ Description: A collection of resampling methods for class imbalance in
     <doi:10.1016/j.eswa.2022.117023>, Markov chain SMOTE (MCSMOTE) by
     F. Sağlam and M. A. Cengiz (2025) <doi:10.1016/j.asoc.2025.113906>,
     uncertainty guided oversampling (UGO) by F. Sağlam and M. A. Cengiz (2026)
-    <doi:10.1016/j.knosys.2026.115886>, and bi-directional SMOTE (BiSMOTE) by
-    F. Sağlam and U. Yamak (2027) <doi:10.1016/j.eswa.2026.134648>, and the
+    <doi:10.1016/j.knosys.2026.115886>, bi-directional SMOTE (BiSMOTE) by
+    F. Sağlam and U. Yamak (2027) <doi:10.1016/j.eswa.2026.134648>, and
+    deep-missing indicator multiple SMOTE (DMIMSMOTE) for data with missing
+    values by
+    U. Yamak, F. Sağlam and Y. Terzi (2027)
+    <doi:10.1016/j.knosys.2026.117311>, and the
     data relocation approach DatRel by F. Sağlam (2025)
     <doi:10.1007/s10994-025-06755-8>, which can also be applied to synthetic
     samples from any other source, together with commonly used alternatives
@@ -35,6 +39,7 @@ Imports:
 LinkingTo: 
     Rcpp
 Suggests: 
+    mice,
     randomForest,
     nnet,
     testthat (>= 3.0.0),

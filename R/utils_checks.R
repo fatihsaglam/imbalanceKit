@@ -1,5 +1,6 @@
 # Input validation shared by all resamplers. Returns x as a numeric matrix.
-check_xy <- function(x, y) {
+# allow_na: accept missing values in x (methods that impute them).
+check_xy <- function(x, y, allow_na = FALSE) {
   if (!is.data.frame(x) && !is.matrix(x)) {
     stop("x must be a matrix or dataframe")
   }
@@ -13,7 +14,10 @@ check_xy <- function(x, y) {
   if (nrow(x) != length(y)) {
     stop("x and y must have the same number of observations")
   }
-  if (anyNA(x) || anyNA(y)) {
+  if (allow_na && anyNA(y)) {
+    stop("y must not contain missing values")
+  }
+  if (!allow_na && (anyNA(x) || anyNA(y))) {
     stop("x and y must not contain missing values")
   }
   x

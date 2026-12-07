@@ -23,9 +23,43 @@ BEGIN_RCPP
     return rcpp_result_gen;
 END_RCPP
 }
+// train_autoencoder_cpp
+List train_autoencoder_cpp(NumericMatrix X, List layers, int batch_size, int epochs, double lr);
+RcppExport SEXP _imbalanceKit_train_autoencoder_cpp(SEXP XSEXP, SEXP layersSEXP, SEXP batch_sizeSEXP, SEXP epochsSEXP, SEXP lrSEXP) {
+BEGIN_RCPP
+    Rcpp::RObject rcpp_result_gen;
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< NumericMatrix >::type X(XSEXP);
+    Rcpp::traits::input_parameter< List >::type layers(layersSEXP);
+    Rcpp::traits::input_parameter< int >::type batch_size(batch_sizeSEXP);
+    Rcpp::traits::input_parameter< int >::type epochs(epochsSEXP);
+    Rcpp::traits::input_parameter< double >::type lr(lrSEXP);
+    rcpp_result_gen = Rcpp::wrap(train_autoencoder_cpp(X, layers, batch_size, epochs, lr));
+    return rcpp_result_gen;
+END_RCPP
+}
+// train_deepsmote_cpp
+List train_deepsmote_cpp(NumericMatrix X, IntegerVector group, int n_group, List layers, int batch_size, int epochs, double lr);
+RcppExport SEXP _imbalanceKit_train_deepsmote_cpp(SEXP XSEXP, SEXP groupSEXP, SEXP n_groupSEXP, SEXP layersSEXP, SEXP batch_sizeSEXP, SEXP epochsSEXP, SEXP lrSEXP) {
+BEGIN_RCPP
+    Rcpp::RObject rcpp_result_gen;
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< NumericMatrix >::type X(XSEXP);
+    Rcpp::traits::input_parameter< IntegerVector >::type group(groupSEXP);
+    Rcpp::traits::input_parameter< int >::type n_group(n_groupSEXP);
+    Rcpp::traits::input_parameter< List >::type layers(layersSEXP);
+    Rcpp::traits::input_parameter< int >::type batch_size(batch_sizeSEXP);
+    Rcpp::traits::input_parameter< int >::type epochs(epochsSEXP);
+    Rcpp::traits::input_parameter< double >::type lr(lrSEXP);
+    rcpp_result_gen = Rcpp::wrap(train_deepsmote_cpp(X, group, n_group, layers, batch_size, epochs, lr));
+    return rcpp_result_gen;
+END_RCPP
+}
 
 static const R_CallMethodDef CallEntries[] = {
     {"_imbalanceKit_cover_pcccd_cpp", (DL_FUNC) &_imbalanceKit_cover_pcccd_cpp, 3},
+    {"_imbalanceKit_train_autoencoder_cpp", (DL_FUNC) &_imbalanceKit_train_autoencoder_cpp, 5},
+    {"_imbalanceKit_train_deepsmote_cpp", (DL_FUNC) &_imbalanceKit_train_deepsmote_cpp, 7},
     {NULL, NULL, 0}
 };
 

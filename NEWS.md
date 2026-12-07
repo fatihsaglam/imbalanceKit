@@ -1,3 +1,15 @@
+# imbalanceKit (development version)
+
+* New oversampler `DMIMSMOTE()` (Yamak, Sağlam & Terzi, 2027) for imbalanced data
+  with missing values. It accepts `NA` in `x`, imputes with `mice` (suggested
+  package, only needed if there are missing values) and oversamples in the
+  latent space of an encoder-decoder. The network is compiled C++ code, so no
+  Python or deep learning library is needed. `train_on = "all"` trains the
+  network with all classes; this option is not part of the published method.
+* New oversampler `DeepSMOTE()` (Dablain et al., 2023), the version for tabular
+  data with fully connected layers.
+* New oversampler `MIMOTE()` (MI-MOTE, Shin et al., 2021). It accepts `NA` in `x`.
+
 # imbalanceKit 0.2.0
 
 * New vignette "Getting started with imbalanceKit" and the `banana` data set.

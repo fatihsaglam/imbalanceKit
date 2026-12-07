@@ -1,6 +1,7 @@
 # Oversamplers that add synthetic samples and return the full interface
 oversamplers <- c("ADASYN", "BLSMOTE", "BiSMOTE", "GSMOTE", "MCSMOTE", "ROS", "ROSE", "RSLSMOTE", "RWO",
-                  "SLSMOTE", "SMOTE", "SMOTEWB", "EBSMOTE", "GQEO", "LEAO", "SyMProD", "RadiusSMOTE", "VSSMOTE")
+                  "SLSMOTE", "SMOTE", "SMOTEWB", "EBSMOTE", "GQEO", "LEAO", "SyMProD", "RadiusSMOTE", "VSSMOTE",
+                  "DMIMSMOTE", "DeepSMOTE")
 
 test_that("oversamplers return the common structure", {
   d <- make_imbalanced()

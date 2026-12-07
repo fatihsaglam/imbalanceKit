@@ -66,6 +66,19 @@ bibentry(
 
 bibentry(
   bibtype = "Article",
+  header = "To cite the DMIMSMOTE method in publications use:",
+  title = "A deep learning and SMOTE-based safe oversampling approach for informative missing data and class imbalance",
+  author = c(person("Umut", "Yamak"), person("Fatih", "Sağlam"), person("Yüksel", "Terzi")),
+  journal = "Knowledge-Based Systems",
+  year = "2027",
+  volume = "356",
+  pages = "117311",
+  doi = "10.1016/j.knosys.2026.117311",
+  textVersion = paste("Yamak, U., Sağlam, F., & Terzi, Y. (2027). A deep learning and SMOTE-based safe oversampling approach for informative missing data and class imbalance. Knowledge-Based Systems, 356, 117311. https://doi.org/10.1016/j.knosys.2026.117311")
+)
+
+bibentry(
+  bibtype = "Article",
   header = "To cite the DatRel method in publications use:",
   title = "DatRel: a noise-tolerant data relocation approach for effective synthetic data generation in imbalanced classifiers",
   author = c(person("Fatih", "Sağlam")),
@@ -152,4 +165,31 @@ bibentry(
   volume = "654",
   pages = "131321",
   textVersion = paste("Qiu, F., Yang, F., Xiong, Y., Chen, T., Xiao, P., Zheng, W., ... & Zhou, K. (2025). VS-SMOTE: Leveraging high-value spaces to balance noise control and data diversity for class imbalanced learning. Neurocomputing, 654, 131321.")
+)
+
+bibentry(
+  bibtype = "Article",
+  header = "To cite the DeepSMOTE method in publications use:",
+  title = "DeepSMOTE: Fusing deep learning and SMOTE for imbalanced data",
+  author = c(person("D.", "Dablain"), person("B.", "Krawczyk"), person("N. V.", "Chawla")),
+  journal = "IEEE Transactions on Neural Networks and Learning Systems",
+  year = "2023",
+  volume = "34",
+  number = "9",
+  pages = "6390--6404",
+  doi = "10.1109/TNNLS.2021.3136503",
+  textVersion = paste("Dablain, D., Krawczyk, B., & Chawla, N. V. (2023). DeepSMOTE: Fusing deep learning and SMOTE for imbalanced data. IEEE Transactions on Neural Networks and Learning Systems, 34(9), 6390-6404. https://doi.org/10.1109/TNNLS.2021.3136503")
+)
+
+bibentry(
+  bibtype = "Article",
+  header = "To cite the MIMOTE method in publications use:",
+  title = "MI-MOTE: Multiple imputation-based minority oversampling technique for imbalanced and incomplete data classification",
+  author = c(person("K.", "Shin"), person("J.", "Han"), person("S.", "Kang")),
+  journal = "Information Sciences",
+  year = "2021",
+  volume = "575",
+  pages = "80--89",
+  doi = "10.1016/j.ins.2021.06.043",
+  textVersion = paste("Shin, K., Han, J., & Kang, S. (2021). MI-MOTE: Multiple imputation-based minority oversampling technique for imbalanced and incomplete data classification. Information Sciences, 575, 80-89.")
 )

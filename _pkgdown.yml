@@ -30,6 +30,7 @@ reference:
       - SMOTEWB
       - MCSMOTE
       - BiSMOTE
+      - DMIMSMOTE
 
   - title: Procedures built on a base method
     desc: >
@@ -56,6 +57,8 @@ reference:
       - GSMOTE
       - SyMProD
       - RadiusSMOTE
+      - MIMOTE
+      - DeepSMOTE
       - GQEO
       - LEAO
       - VSSMOTE

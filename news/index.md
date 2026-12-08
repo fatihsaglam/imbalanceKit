@@ -41,6 +41,25 @@
   (H-measure).
   [`evaluate()`](https://fatihsaglam.github.io/imbalanceKit/reference/evaluate.md)
   calculates them too, so its default result has four more values.
+- Fixed: with duplicated rows, a sample could be counted as its own
+  neighbour in the complexity measures `N3`, `N3_bal`, `R`, `R_aug`,
+  `SAFE`, `BORDERLINE`, `RARE` and `OUTLIER`. Results without duplicated
+  rows do not change.
+- The same error is fixed in
+  [`ADASYN()`](https://fatihsaglam.github.io/imbalanceKit/reference/ADASYN.md),
+  [`BLSMOTE()`](https://fatihsaglam.github.io/imbalanceKit/reference/BLSMOTE.md),
+  [`SLSMOTE()`](https://fatihsaglam.github.io/imbalanceKit/reference/SLSMOTE.md),
+  [`RSLSMOTE()`](https://fatihsaglam.github.io/imbalanceKit/reference/RSLSMOTE.md),
+  [`RadiusSMOTE()`](https://fatihsaglam.github.io/imbalanceKit/reference/RadiusSMOTE.md),
+  [`SMOTEWB()`](https://fatihsaglam.github.io/imbalanceKit/reference/SMOTEWB.md),
+  [`RAHyRL()`](https://fatihsaglam.github.io/imbalanceKit/reference/RAHyRL.md)
+  and the noise detection of
+  [`UGO()`](https://fatihsaglam.github.io/imbalanceKit/reference/UGO.md).
+  If samples of different classes (or, in
+  [`RAHyRL()`](https://fatihsaglam.github.io/imbalanceKit/reference/RAHyRL.md),
+  with different target values) have the same feature values, these
+  methods can give other samples than before for the same seed, so
+  results published with earlier versions may differ slightly.
 
 ### Imbalanced regression
 

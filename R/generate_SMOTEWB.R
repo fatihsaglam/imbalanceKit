@@ -46,11 +46,11 @@ generate_SMOTEWB <- function(x_pos, x_neg, n_syn, k_max = NULL,
       fl = rep("lonely", n_pos)))
   }
 
-  # neighbours among the non-noise samples; a non-noise query finds itself first
-  NN_all <- FNN::knnx.index(data = x_notnoise, query = x_pos, k = k_max + 1)
-  NN <- NN_all[, -1, drop = FALSE]
-  if (any(is_noise_pos)) {
-    NN[is_noise_pos, ] <- NN_all[is_noise_pos, -(k_max + 1), drop = FALSE]
+  # neighbours among the non-noise samples; a non-noise sample is in x_notnoise
+  # itself (the first rows) and is excluded
+  NN <- FNN::knnx.index(data = x_notnoise, query = x_pos, k = k_max)
+  if (any(!is_noise_pos)) {
+    NN[!is_noise_pos, ] <- knn_others(x_notnoise, seq_len(sum(!is_noise_pos)), k_max)$index
   }
 
   # number of neighbours before the first other class sample

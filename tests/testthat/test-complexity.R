@@ -84,3 +84,46 @@ test_that("complexity() selects measures, works with 3 classes and checks input"
   expect_equal(complexity(x, y, measures = "N4", seed = 3)[[1]], complexity_N4(x, y, seed = 3))
   expect_error(complexity(x, y, measures = "foo"), "unknown")
 })
+
+test_that("a sample is not its own neighbour when rows are duplicated", {
+  # every sample has an exact copy in the other class
+  x <- cbind(rep(1:20, 2), rep(1:20, 2))
+  y <- factor(rep(c("a", "b"), each = 20))
+  expect_equal(complexity_N3(x, y), 1)
+  expect_equal(complexity_N3_bal(x, y), 1)
+
+  # up to 12 copies of a row, more than the number of neighbours
+  set.seed(1)
+  x <- matrix(rnorm(60), ncol = 2)[c(1:30, 1:30, rep(1:3, each = 10)), ]
+  y <- factor(sample(c("a", "b"), nrow(x), replace = TRUE, prob = c(0.7, 0.3)))
+  ctx <- imbalanceKit:::cx_prepare(x, y)
+  for (k in c(1, 7, 5)) {
+    nn <- imbalanceKit:::cx_knn(ctx, k)
+    expect_equal(dim(nn), c(nrow(x), k))
+    expect_false(any(nn == row(nn)))
+  }
+  expect_equal(ncol(ctx$knn), 7)   # the neighbours of the largest k are kept
+})
+
+test_that("neighbours without duplicated rows are those of the distance matrix", {
+  d <- make_imbalanced(seed = 6)
+  ctx <- imbalanceKit:::cx_prepare(d$x, d$y)
+  D <- imbalanceKit:::cx_dist(ctx)
+  expect_equal(imbalanceKit:::cx_knn(ctx, 7),
+               unname(t(apply(D, 1, function(v) order(v)[1:7]))))
+})
+
+test_that("complexity() and the single functions agree, also with duplicated rows", {
+  d <- make_imbalanced(seed = 7, n_neg = 80, n_pos = 20)
+  i_dup <- c(1:100, 1:30, 81:100, rep(81, 9))
+  nms <- c("N3", "N3_bal", "R", "R_aug", "SAFE", "BORDERLINE", "RARE", "OUTLIER")
+  for (x in list(d$x[i_dup, ], round(d$x[i_dup, ]))) {
+    y <- d$y[i_dup]
+    single <- vapply(nms, function(m) {
+      getExportedValue("imbalanceKit", paste0("complexity_", m))(x, y)
+    }, numeric(1))
+    expect_equal(complexity(x, y, measures = nms), single)
+    # the largest k first: N3 uses the stored neighbours
+    expect_equal(complexity(x, y, measures = rev(nms)), rev(single))
+  }
+})

@@ -11,7 +11,7 @@ generate_RSLSMOTE <- function(x_pos, x_neg, n_syn, k1 = 5, k2 = 5, max_relocatio
   }
   x_all <- rbind(x_pos, x_neg)
   k2_use <- min(k2, nrow(x_all) - 1)
-  nn_all <- FNN::knnx.index(data = x_all, query = x_pos, k = k2_use + 1)[, -1, drop = FALSE]
+  nn_all <- knn_others(x_all, seq_len(n_pos), k2_use)$index
   sl <- rowSums(nn_all <= n_pos)
   i_safe <- which(sl > 0)
   if (length(i_safe) == 0) {

@@ -9,7 +9,7 @@ generate_RadiusSMOTE <- function(x_pos, x_neg, n_syn, k = 5) {
   k_use <- min(k, nrow(x_pool) - 1)
   is_safe <- rep(TRUE, n_pos)
   if (k_use >= 1) {
-    nn <- FNN::get.knnx(data = x_pool, query = x_pos, k = k_use + 1)$nn.index[, -1, drop = FALSE]
+    nn <- knn_others(x_pool, seq_len(n_pos), k_use)$index
     n_same <- rowSums(matrix(nn <= n_pos, nrow = n_pos))
     is_safe <- n_same > k_use / 2
   }

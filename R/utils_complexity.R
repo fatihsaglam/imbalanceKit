@@ -41,12 +41,12 @@ cx_dist <- function(ctx) {
   ctx$D
 }
 
-# nearest neighbours (self excluded) of every sample, computed once for the
+# nearest neighbours (self excluded, also with duplicates) of every sample, computed once for the
 # largest k requested so far
 cx_knn <- function(ctx, k) {
   k <- min(k, ctx$n - 1)
   if (is.null(ctx$knn) || ncol(ctx$knn) < k) {
-    ctx$knn <- FNN::get.knnx(data = ctx$xs, query = ctx$xs, k = k + 1)$nn.index[, -1, drop = FALSE]
+    ctx$knn <- knn_others(ctx$xs, seq_len(ctx$n), k)$index
   }
   ctx$knn[, seq_len(k), drop = FALSE]
 }

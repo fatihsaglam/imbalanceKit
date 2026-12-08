@@ -28,7 +28,7 @@ generate_SLSMOTE <- function(x_pos, x_neg, n_syn, k1 = 5, k2 = 5) {
 safe_levels <- function(x_pos, x_neg, k2) {
   x_all <- rbind(x_pos, x_neg)
   k2 <- min(k2, nrow(x_all) - 1)
-  nn_all <- FNN::knnx.index(data = x_all, query = x_pos, k = k2 + 1)[, -1, drop = FALSE]
+  nn_all <- knn_others(x_all, seq_len(nrow(x_pos)), k2)$index
   rowSums(nn_all <= nrow(x_pos))
 }
 

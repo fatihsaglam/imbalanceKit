@@ -177,9 +177,7 @@ UGO <- function(x,
   if (k_noise == 0) {
     i_noise <- rep(FALSE, n)
   } else {
-    NN_all2all <- FNN::get.knnx(data = x,
-                                query = x,
-                                k = k_noise + 1)$nn.index[, -1, drop = FALSE]
+    NN_all2all <- knn_others(x, seq_len(n), k_noise)$index
     i_noise <- sapply(1:n, function(m) {
       sum(y[NN_all2all[m, ]] == y[m])
     }) < k_noise / k_class * pen_noise

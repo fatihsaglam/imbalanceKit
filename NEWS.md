@@ -18,6 +18,14 @@
 * New metrics `ACSCORE()` (AC-score), `HMNC()`, `IBA()` (index of balanced
   accuracy) and `HMEASURE()` (H-measure). `evaluate()` calculates them too, so its
   default result has four more values.
+* Fixed: with duplicated rows, a sample could be counted as its own neighbour in the
+  complexity measures `N3`, `N3_bal`, `R`, `R_aug`, `SAFE`, `BORDERLINE`, `RARE` and
+  `OUTLIER`. Results without duplicated rows do not change.
+* The same error is fixed in `ADASYN()`, `BLSMOTE()`, `SLSMOTE()`, `RSLSMOTE()`,
+  `RadiusSMOTE()`, `SMOTEWB()`, `RAHyRL()` and the noise detection of `UGO()`. If samples
+  of different classes (or, in `RAHyRL()`, with different target values) have the same
+  feature values, these methods can give other samples than before for the same
+  seed, so results published with earlier versions may differ slightly.
 
 ## Imbalanced regression
 

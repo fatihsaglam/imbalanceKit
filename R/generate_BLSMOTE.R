@@ -7,7 +7,7 @@ generate_BLSMOTE <- function(x_pos, x_neg, n_syn, k1 = 5, k2 = 5, type = "type1"
 
   k2_use <- min(k2, k2_max)
   repeat {
-    nn_all <- FNN::knnx.index(data = x_all, query = x_pos, k = k2_use + 1)[, -1, drop = FALSE]
+    nn_all <- knn_others(x_all, seq_len(n_pos), k2_use)$index
     safe_level <- rowSums(nn_all <= n_pos) / k2_use
     i_danger <- which(safe_level <= 0.5 & safe_level > 0)
     # fewer than two dangerous samples: look at a larger neighbourhood
@@ -20,7 +20,7 @@ generate_BLSMOTE <- function(x_pos, x_neg, n_syn, k1 = 5, k2 = 5, type = "type1"
     warning("Fewer than two borderline samples were found; all samples of the ",
             "class are used.", call. = FALSE)
     i_danger <- seq_len(n_pos)
-    nn_all <- FNN::knnx.index(data = x_all, query = x_pos, k = min(k1, k2_max) + 1)[, -1, drop = FALSE]
+    nn_all <- knn_others(x_all, seq_len(n_pos), min(k1, k2_max))$index
   }
   n_danger <- length(i_danger)
   x_danger <- x_pos[i_danger, , drop = FALSE]
@@ -38,7 +38,7 @@ generate_BLSMOTE <- function(x_pos, x_neg, n_syn, k1 = 5, k2 = 5, type = "type1"
   } else {
     # neighbours are searched in the whole data
     k1_use <- min(k1, k2_max)
-    nn <- FNN::knnx.index(data = x_all, query = x_danger, k = k1_use + 1)[, -1, drop = FALSE]
+    nn <- knn_others(x_all, i_danger, k1_use)$index
     i_target <- pick_neighbor(nn, i_center)
     x_target <- x_all[i_target, , drop = FALSE]
     # towards a sample of another class only up to half of the way

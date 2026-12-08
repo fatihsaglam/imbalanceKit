@@ -10,7 +10,7 @@ generate_ADASYN <- function(x_pos, x_neg, n_syn, k = 5) {
   }
   x_all <- rbind(x_pos, x_neg)
   k_all <- min(k, nrow(x_all) - 1)
-  nn_all <- FNN::knnx.index(data = x_all, query = x_pos, k = k_all + 1)[, -1, drop = FALSE]
+  nn_all <- knn_others(x_all, seq_len(n_pos), k_all)$index
   # x_pos comes first in x_all: an index above n_pos is a sample of another class
   count_other <- rowSums(nn_all > n_pos)
   w <- if (sum(count_other) == 0) rep(1, n_pos) else count_other

@@ -14,13 +14,13 @@ generate_RAHyRL <- function(data_rare, data_notRare, phi_rare, n_syn, k_max,
   # k: number of rare neighbours before the first not rare neighbour
   k <- rep(0, n_rare)
   if (k_max >= 1) {
-    nn <- FNN::knnx.index(data = data_clean[, seq_len(p), drop = FALSE],
-                          query = data_rare[, seq_len(p), drop = FALSE],
-                          k = k_max + 1)
-    # a sample that is not noise is its own first neighbour
-    nn_self <- nn[, -1, drop = FALSE]
-    nn <- nn[, -(k_max + 1), drop = FALSE]
-    nn[!noise_rare, ] <- nn_self[!noise_rare, ]
+    x_clean <- data_clean[, seq_len(p), drop = FALSE]
+    nn <- FNN::knnx.index(data = x_clean, query = data_rare[, seq_len(p), drop = FALSE],
+                          k = k_max)
+    # a sample that is not noise is in x_clean itself and is excluded
+    if (n_rare_clean > 0) {
+      nn[!noise_rare, ] <- knn_others(x_clean, seq_len(n_rare_clean), k_max)$index
+    }
     k <- apply(nn, 1, function(i) sum(cumprod(i <= n_rare_clean)))
   }
   is_bad <- k == 0 & noise_rare

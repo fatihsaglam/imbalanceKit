@@ -79,6 +79,19 @@ bibentry(
 
 bibentry(
   bibtype = "Article",
+  header = "To cite the LRDO method in publications use:",
+  title = "LRDO: Local Robust Density Oversampling for imbalanced classification",
+  author = c(person("Fatih", "Sağlam")),
+  journal = "Knowledge-Based Systems",
+  year = "2027",
+  volume = "358",
+  pages = "117546",
+  doi = "10.1016/j.knosys.2026.117546",
+  textVersion = paste("Sağlam, F. (2027). LRDO: Local Robust Density Oversampling for imbalanced classification. Knowledge-Based Systems, 358, 117546. https://doi.org/10.1016/j.knosys.2026.117546")
+)
+
+bibentry(
+  bibtype = "Article",
   header = "To cite the DatRel method in publications use:",
   title = "DatRel: a noise-tolerant data relocation approach for effective synthetic data generation in imbalanced classifiers",
   author = c(person("Fatih", "Sağlam")),

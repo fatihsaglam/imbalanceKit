@@ -6,6 +6,10 @@
   latent space of an encoder-decoder. The network is compiled C++ code, so no
   Python or deep learning library is needed. `train_on = "all"` trains the
   network with all classes; this option is not part of the published method.
+* New oversampler `LRDO()` (Local Robust Density Oversampling, Sağlam, 2027), which
+  draws synthetic samples from normal distributions fitted robustly to the
+  neighbours of the samples. It gives the same samples as the code of the paper
+  for the same seed, but is faster and needs no other package.
 * New oversampler `DeepSMOTE()` (Dablain et al., 2023), the version for tabular
   data with fully connected layers.
 * New oversampler `MIMOTE()` (MI-MOTE, Shin et al., 2021). It accepts `NA` in `x`.

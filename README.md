@@ -59,6 +59,7 @@ Every method name below is followed by the **year** of its publication.
 | 2025 | `LEAO()` | Local entropy-adversarial oversampling | Tao (2025), *Neurocomputing* |
 | 2027 | `BiSMOTE()` | Bi-directional SMOTE | Sağlam & Yamak (2027), *Expert Systems with Applications* |
 | 2027 | `DMIMSMOTE()` | Deep-missing indicator multiple SMOTE, for data with missing values | Yamak, Sağlam & Terzi (2027), *Knowledge-Based Systems* |
+| 2027 | `LRDO()` | Local robust density oversampling | Sağlam (2027), *Knowledge-Based Systems* |
 | – | `ROS()`, `RUS()` | Random over- and undersampling | classical |
 
 ### Methods built on top of other resamplers

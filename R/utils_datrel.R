@@ -78,7 +78,8 @@ get_generator <- function(method) {
     RSLSMOTE = generate_RSLSMOTE, GSMOTE = generate_GSMOTE,
     SMOTEWB = generate_SMOTEWB, BiSMOTE = generate_BiSMOTE,
     MCSMOTE = generate_MCSMOTE, EBSMOTE = generate_EBSMOTE,
-    GQEO = generate_GQEO, LEAO = generate_LEAO, SyMProD = generate_SyMProD)
+    GQEO = generate_GQEO, LEAO = generate_LEAO, SyMProD = generate_SyMProD,
+    LRDO = generate_LRDO)
   if (!is.character(method) || length(method) != 1 || !(method %in% names(generators))) {
     stop("method must be one of ", paste0("\"", names(generators), "\"", collapse = ", "))
   }

@@ -23,7 +23,8 @@ oversampleDatRel(
 One of \code{"ROS"}, \code{"RWO"}, \code{"ROSE"}, \code{"SMOTE"},
 \code{"ADASYN"}, \code{"BLSMOTE"}, \code{"SLSMOTE"}, \code{"RSLSMOTE"},
 \code{"GSMOTE"}, \code{"SMOTEWB"}, \code{"BiSMOTE"}, \code{"MCSMOTE"},
-\code{"EBSMOTE"}, \code{"GQEO"}, \code{"LEAO"}, \code{"SyMProD"}, \code{"RadiusSMOTE"} or \code{"VSSMOTE"}.
+\code{"EBSMOTE"}, \code{"GQEO"}, \code{"LEAO"}, \code{"SyMProD"}, \code{"RadiusSMOTE"},
+\code{"VSSMOTE"} or \code{"LRDO"}.
 Default is \code{"SMOTE"}.}
 
 \item{ovRate}{Oversampling rate, as in the base method: class \eqn{j}

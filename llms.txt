@@ -58,6 +58,7 @@ Every method name below is followed by the **year** of its publication.
 | 2025 | [`LEAO()`](https://fatihsaglam.github.io/imbalanceKit/reference/LEAO.md) | Local entropy-adversarial oversampling | Tao (2025), *Neurocomputing* |
 | 2027 | [`BiSMOTE()`](https://fatihsaglam.github.io/imbalanceKit/reference/BiSMOTE.md) | Bi-directional SMOTE | Sağlam & Yamak (2027), *Expert Systems with Applications* |
 | 2027 | [`DMIMSMOTE()`](https://fatihsaglam.github.io/imbalanceKit/reference/DMIMSMOTE.md) | Deep-missing indicator multiple SMOTE, for data with missing values | Yamak, Sağlam & Terzi (2027), *Knowledge-Based Systems* |
+| 2027 | [`LRDO()`](https://fatihsaglam.github.io/imbalanceKit/reference/LRDO.md) | Local robust density oversampling | Sağlam (2027), *Knowledge-Based Systems* |
 | – | [`ROS()`](https://fatihsaglam.github.io/imbalanceKit/reference/ROS.md), [`RUS()`](https://fatihsaglam.github.io/imbalanceKit/reference/RUS.md) | Random over- and undersampling | classical |
 
 ### Methods built on top of other resamplers
@@ -213,6 +214,8 @@ resampled data together with the synthetic samples.
   : Bi-directional SMOTE (BiSMOTE, 2027)
 - [`DMIMSMOTE()`](https://fatihsaglam.github.io/imbalanceKit/reference/DMIMSMOTE.md)
   : Deep-Missing Indicator Multiple SMOTE (DMIMSMOTE, 2027)
+- [`LRDO()`](https://fatihsaglam.github.io/imbalanceKit/reference/LRDO.md)
+  : Local Robust Density Oversampling (LRDO, 2027)
 
 ## Procedures built on a base method
 

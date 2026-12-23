@@ -91,6 +91,20 @@ https://doi.org/10.1016/j.knosys.2026.117311
       doi = {10.1016/j.knosys.2026.117311},
     }
 
+Sağlam, F. (2027). LRDO: Local Robust Density Oversampling for
+imbalanced classification. Knowledge-Based Systems, 358, 117546.
+https://doi.org/10.1016/j.knosys.2026.117546
+
+    @Article{,
+      title = {LRDO: Local Robust Density Oversampling for imbalanced classification},
+      author = {Fatih Sağlam},
+      journal = {Knowledge-Based Systems},
+      year = {2027},
+      volume = {358},
+      pages = {117546},
+      doi = {10.1016/j.knosys.2026.117546},
+    }
+
 Sağlam, F. (2025). DatRel: a noise-tolerant data relocation approach for
 effective synthetic data generation in imbalanced classifiers. Machine
 Learning. https://doi.org/10.1007/s10994-025-06755-8

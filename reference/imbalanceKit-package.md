@@ -14,6 +14,8 @@ problems. Includes the oversampling methods SMOTE with boosting
 , and deep-missing indicator multiple SMOTE (DMIMSMOTE) for data with
 missing values by U. Yamak, F. Sağlam and Y. Terzi (2027)
 [doi:10.1016/j.knosys.2026.117311](https://doi.org/10.1016/j.knosys.2026.117311)
+, local robust density oversampling (LRDO) by F. Sağlam (2027)
+[doi:10.1016/j.knosys.2026.117546](https://doi.org/10.1016/j.knosys.2026.117546)
 , and the data relocation approach DatRel by F. Sağlam (2025)
 [doi:10.1007/s10994-025-06755-8](https://doi.org/10.1007/s10994-025-06755-8)
 , which can also be applied to synthetic samples from any other source,

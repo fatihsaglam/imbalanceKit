@@ -38,7 +38,7 @@ oversampleDatRel(
   `"ROS"`, `"RWO"`, `"ROSE"`, `"SMOTE"`, `"ADASYN"`, `"BLSMOTE"`,
   `"SLSMOTE"`, `"RSLSMOTE"`, `"GSMOTE"`, `"SMOTEWB"`, `"BiSMOTE"`,
   `"MCSMOTE"`, `"EBSMOTE"`, `"GQEO"`, `"LEAO"`, `"SyMProD"`,
-  `"RadiusSMOTE"` or `"VSSMOTE"`. Default is `"SMOTE"`.
+  `"RadiusSMOTE"`, `"VSSMOTE"` or `"LRDO"`. Default is `"SMOTE"`.
 
 - ovRate:
 

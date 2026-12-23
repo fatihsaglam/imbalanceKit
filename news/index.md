@@ -12,6 +12,12 @@
   the network with all classes; this option is not part of the published
   method.
 - New oversampler
+  [`LRDO()`](https://fatihsaglam.github.io/imbalanceKit/reference/LRDO.md)
+  (Local Robust Density Oversampling, Sağlam, 2027), which draws
+  synthetic samples from normal distributions fitted robustly to the
+  neighbours of the samples. It gives the same samples as the code of
+  the paper for the same seed, but is faster and needs no other package.
+- New oversampler
   [`DeepSMOTE()`](https://fatihsaglam.github.io/imbalanceKit/reference/DeepSMOTE.md)
   (Dablain et al., 2023), the version for tabular data with fully
   connected layers.

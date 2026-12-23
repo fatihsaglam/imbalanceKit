@@ -14,6 +14,8 @@ resampled data together with the synthetic samples.
   : Bi-directional SMOTE (BiSMOTE, 2027)
 - [`DMIMSMOTE()`](https://fatihsaglam.github.io/imbalanceKit/reference/DMIMSMOTE.md)
   : Deep-Missing Indicator Multiple SMOTE (DMIMSMOTE, 2027)
+- [`LRDO()`](https://fatihsaglam.github.io/imbalanceKit/reference/LRDO.md)
+  : Local Robust Density Oversampling (LRDO, 2027)
 
 ## Procedures built on a base method
 
